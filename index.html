@@ -10,7 +10,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
     <link rel="canonical" href="https://graphykha.fr/">
-    
+
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/svg+xml" href="logo-gk.svg">
@@ -18,7 +18,7 @@
     <link rel="shortcut icon" href="favicon.ico">
     <link rel="apple-touch-icon" href="image/logo-graphykha.png">
     <link rel="manifest" href="site.webmanifest">
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://graphykha.fr/">
@@ -30,7 +30,7 @@
     <meta property="og:image:alt" content="Graphykha - Graphiste freelance créatrice d'identités visuelles">
     <meta property="og:site_name" content="Graphykha">
     <meta property="og:locale" content="fr_FR">
-    
+
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://graphykha.fr/">
@@ -38,12 +38,12 @@
     <meta name="twitter:description" content="Graphiste freelance spécialisée dans la création de logos, identités visuelles et sites web. Contactez Graphykha pour donner vie à votre projet.">
     <meta name="twitter:image" content="https://graphykha.fr/logo-gk-social.jpg">
     <meta name="twitter:image:alt" content="Graphykha - Graphiste freelance créatrice d'identités visuelles">
-    
+
     <!-- Balises supplémentaires pour le SEO local -->
     <meta name="geo.region" content="FR">
     <meta name="geo.placename" content="France">
     <meta name="ICBM" content="46.603354, 1.888334">
-    
+
     <!-- Schema.org pour Google -->
     <script type="application/ld+json">
     {
@@ -95,16 +95,19 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Grain papier (overlay fixe) -->
+    <div class="grain" aria-hidden="true"></div>
+
     <!-- Header -->
     <header id="header">
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Navigation principale">
             <div class="nav-container">
-                <div class="logo">
+                <a href="#hero" class="logo" aria-label="Graphykha - retour en haut">
                     <img src="image/logo-graphykha.png" alt="Logo Graphykha - GK" class="logo-img">
-                </div>
+                </a>
                 <ul class="nav-menu" id="nav-menu">
                     <li class="nav-item">
                         <a href="#services" class="nav-link">Services</a>
@@ -119,12 +122,14 @@
                         <a href="#contact" class="nav-link">Contact</a>
                     </li>
                 </ul>
-                <a href="#contact" class="cta-button primary">Demander un devis</a>
-                <div class="hamburger" id="hamburger">
+                <a href="#contact" class="cta-button primary nav-cta">
+                    <span class="cta-label">Demander un devis</span>
+                </a>
+                <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
                     <span class="bar"></span>
                     <span class="bar"></span>
                     <span class="bar"></span>
-                </div>
+                </button>
             </div>
         </nav>
     </header>
@@ -135,62 +140,71 @@
         <section id="hero" class="hero">
             <div class="hero-container">
                 <div class="hero-content">
-                    <div class="hero-brand">
-                        <img src="image/graphyka.png" alt="Graphykha" class="brand-name">
-                        <h1 class="brand-tagline">Graphiste en freelance</h1>
-                    </div>
+                    <p class="eyebrow hero-eyebrow">Studio de design graphique · France</p>
+                    <h1 class="hero-title" id="hero-title">Graphykha</h1>
+                    <p class="hero-role"><em>graphiste en freelance</em></p>
                     <p class="hero-subtitle">Donnons vie à votre vision créative avec des designs sur-mesure qui reflètent parfaitement votre marque et captivent votre audience.</p>
                     <div class="hero-buttons">
-                        <a href="tel:0778638195" class="cta-button secondary">
-                            <span class="phone-icon">📞</span>
-                            Appeler le 07 78 63 81 95
+                        <a href="#contact" class="cta-button primary">
+                            <span class="cta-label">Démarrer un projet</span>
+                            <span class="cta-arrow" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </span>
                         </a>
-                        <a href="#portfolio" class="cta-button outline">Voir mes créations</a>
+                        <a href="#portfolio" class="link-underline">Voir mes créations</a>
                     </div>
+                    <a href="tel:0778638195" class="hero-phone">07 78 63 81 95 <span class="hero-phone-note">· du lundi au vendredi, de 9h à 18h</span></a>
                 </div>
-                <div class="hero-visual">
-                    <div class="hero-logo-container">
-                        <img src="logo-gk.svg" alt="Logo Graphykha" class="hero-logo">
+                <div class="hero-visual" id="hero-visual">
+                    <div class="hero-arch" aria-hidden="true"></div>
+                    <div class="hero-logo-wrap">
+                        <img src="logo-gk.svg" alt="Monogramme GK, logo de Graphykha" class="hero-logo">
                     </div>
+                    <p class="hero-visual-caption" aria-hidden="true">identité · print · web</p>
                 </div>
             </div>
+            <a href="#services" class="scroll-indicator" aria-label="Découvrir les services">
+                <span class="scroll-indicator-label">Défiler</span>
+                <span class="scroll-indicator-line" aria-hidden="true"></span>
+            </a>
         </section>
 
         <!-- Services Section -->
         <section id="services" class="services">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Mes Services de Création Graphique</h2>
-                    <p class="section-subtitle">Des solutions créatives complètes pour développer et renforcer votre identité visuelle</p>
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">01 · Services</p>
+                    <h2 class="section-title">Mes services de création graphique</h2>
+                    <p class="section-subtitle">Des solutions créatives complètes pour développer et renforcer votre identité visuelle.</p>
                 </div>
                 <div class="services-grid">
-                    <article class="service-card">
-                        <div class="service-icon">🎨</div>
+                    <article class="service-card" data-reveal>
+                        <p class="service-index">01</p>
                         <h3 class="service-title">Création d'identité visuelle complète</h3>
                         <p class="service-description">Développement d'une identité cohérente incluant logo, palette de couleurs, typographie et guidelines pour une reconnaissance immédiate.</p>
                     </article>
-                    <article class="service-card">
-                        <div class="service-icon">✨</div>
+                    <article class="service-card" data-reveal>
+                        <p class="service-index">02</p>
                         <h3 class="service-title">Conception de logo sur-mesure</h3>
                         <p class="service-description">Création de logos uniques et mémorables qui incarnent parfaitement l'essence de votre marque et se démarquent de la concurrence.</p>
                     </article>
-                    <article class="service-card">
-                        <div class="service-icon">💻</div>
+                    <article class="service-card" data-reveal>
+                        <p class="service-index">03</p>
                         <h3 class="service-title">Création de site vitrine (Webdesign)</h3>
                         <p class="service-description">Conception de sites web élégants et responsives qui mettent en valeur votre activité avec une expérience utilisateur optimale.</p>
                     </article>
-                    <article class="service-card">
-                        <div class="service-icon">📇</div>
+                    <article class="service-card" data-reveal>
+                        <p class="service-index">04</p>
                         <h3 class="service-title">Cartes de visite et supports de communication</h3>
                         <p class="service-description">Design de supports imprimés professionnels : cartes de visite, en-têtes, tampons pour marquer votre présence.</p>
                     </article>
-                    <article class="service-card">
-                        <div class="service-icon">📄</div>
+                    <article class="service-card" data-reveal>
+                        <p class="service-index">05</p>
                         <h3 class="service-title">Mise en page de documents (brochures, flyers)</h3>
                         <p class="service-description">Création de supports marketing attractifs : brochures, flyers, catalogues avec une mise en page soignée et impactante.</p>
                     </article>
-                    <article class="service-card">
-                        <div class="service-icon">📱</div>
+                    <article class="service-card" data-reveal>
+                        <p class="service-index">06</p>
                         <h3 class="service-title">Génération de QR Code design</h3>
                         <p class="service-description">Création de QR codes personnalisés et esthétiques intégrés harmonieusement dans vos supports de communication.</p>
                     </article>
@@ -201,59 +215,304 @@
         <!-- Portfolio Section -->
         <section id="portfolio" class="portfolio">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Mes Dernières Créations</h2>
-                    <p class="section-subtitle">Découvrez un aperçu de mes réalisations et l'étendue de mon savoir-faire créatif</p>
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">02 · Portfolio</p>
+                    <h2 class="section-title">Mes dernières créations</h2>
+                    <p class="section-subtitle">Chaque projet commence par une rencontre. Voici quelques créations récentes, avec un peu des coulisses qui vont avec.</p>
                 </div>
-                <div class="portfolio-grid">
-                    <article class="portfolio-item">
-                        <div class="portfolio-image">
-                            <img src="portfolio/CARTE VISTE R TOITURE AYMEN.jpg" alt="Carte de visite professionnelle réalisée par Graphykha" loading="lazy">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-title">Carte de Visite</h3>
-                                <p class="portfolio-category">Print Design</p>
-                            </div>
+
+                <!-- Barre de filtres -->
+                <div class="filter-bar" data-reveal role="group" aria-label="Filtrer les projets par catégorie">
+                    <button type="button" class="filter-btn is-active" data-filter="all">Tous les projets</button>
+                    <button type="button" class="filter-btn" data-filter="identite">Identité visuelle</button>
+                    <button type="button" class="filter-btn" data-filter="logo">Logo</button>
+                    <button type="button" class="filter-btn" data-filter="print">Print</button>
+                    <button type="button" class="filter-btn" data-filter="signaletique">Signalétique</button>
+                </div>
+
+                <!-- Grille de projets -->
+                <div class="work-grid" id="work-grid">
+                    <article class="work-card is-tall" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/CARTE VISTE R TOITURE AYMEN.jpg" alt="Cartes de visite R'Toiture posées sur une pierre, recto photo et verso violet" loading="lazy">
                         </div>
-                    </article>
-                    <article class="portfolio-item">
-                        <div class="portfolio-image">
-                            <img src="portfolio/IMG_9353.jpg" alt="Projet de design créatif par Graphykha" loading="lazy">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-title">Design Créatif</h3>
-                                <p class="portfolio-category">Création</p>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="portfolio-item">
-                        <div class="portfolio-image">
-                            <video src="portfolio/57DB1CCF-07C6-48F0-A031-3099CDDF6EA0.mov" muted loop autoplay preload="metadata" aria-label="Vidéo de création en cours par Graphykha">
-                                <p>Votre navigateur ne supporte pas les vidéos HTML5.</p>
-                            </video>
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-title">Processus Créatif</h3>
-                                <p class="portfolio-category">Vidéo</p>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="portfolio-item">
-                        <div class="portfolio-image">
-                            <img src="portfolio/IMG_9762.jpg" alt="Projet artistique réalisé par Graphykha" loading="lazy">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-title">Projet Artistique</h3>
-                                <p class="portfolio-category">Art & Design</p>
-                            </div>
-                        </div>
-                    </article>
-                    <article class="portfolio-item">
-                        <div class="portfolio-image">
-                            <img src="portfolio/IMG_9989.jpg" alt="Œuvre créative professionnelle par Graphykha" loading="lazy">
-                            <div class="portfolio-overlay">
-                                <h3 class="portfolio-title">Œuvre Créative</h3>
-                                <p class="portfolio-category">Création Pro</p>
-                            </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">R'Toiture</h3>
+                            <p class="work-note">Une carte recto verso pour un couvreur zingueur, avec un verso violet profond qui reste en tête.</p>
                         </div>
                     </article>
 
+                    <article class="work-card" data-cat="logo" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/IMG_9989.jpg" alt="Logo R'Toiture en forme de blason violet et cuivre" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Logo · 2025</p>
+                            <h3 class="work-title">R'Toiture, le blason</h3>
+                            <p class="work-note">Un blason qui protège, comme un toit. Le détail cuivré rappelle le zinc travaillé à la main.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card is-tall" data-cat="identite signaletique" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/elite-sport-vitrine.jpeg" alt="Façade du club Élite Sport Club avec son enseigne lumineuse" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Identité visuelle · Signalétique · 2024</p>
+                            <h3 class="work-title">Élite Sport Club</h3>
+                            <p class="work-note">Une identité pensée pour la façade autant que pour les objets du quotidien du club.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-cat="identite" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/2i-gestion-identite-visuelle.jpeg" alt="Logo 2i Gestion, lettrage blanc et jaune avec une plume dorée" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Identité visuelle · 2025</p>
+                            <h3 class="work-title">2i Gestion</h3>
+                            <p class="work-note">Un jaune signature et une plume qui évoque l'écriture comptable, sur un fond noir sobre.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-cat="logo" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/Brunch-noisette-logo.jpeg" alt="Logo du café Brunch et café Noisette, monogramme N entouré de noisettes" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Logo · 2025</p>
+                            <h3 class="work-title">Noisette, brunch et café</h3>
+                            <p class="work-note">Un monogramme gourmand, des noisettes dessinées au trait et une palette chocolat au lait.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card is-tall" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/Classy-caftan-carte-viste.jpeg" alt="Cartes de visite Classy Caftan beige et or sur fond de pierre" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Classy Caftan</h3>
+                            <p class="work-note">Papier taupe, dorures fines et un caftan dessiné au fil d'or pour une maison de location.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/2i-gestion-carte-visite.jpeg" alt="Carte de visite 2i Gestion noire et jaune" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">2i Gestion, la carte</h3>
+                            <p class="work-note">L'identité déclinée en carte de visite, avec la plume en fil conducteur.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card is-tall" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/Nezha-lissage-flyer.jpeg" alt="Flyer Nezha Lissage avec monogramme doré et fond de chevelure soyeuse" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Nezha Lissage</h3>
+                            <p class="work-note">Un flyer soyeux comme le résultat promis, avec un monogramme doré et une photo pleine page.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/Nezsha-lissage-carte-visite.jpeg" alt="Carte de visite Nezha Lissage assortie au flyer" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Nezha Lissage, la carte</h3>
+                            <p class="work-note">La déclinaison carte de visite, fidèle au flyer pour une image cohérente.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card is-tall" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/Zineb-beauty-carte-visite.jpeg" alt="Cartes de visite Zineb Beauty Institut rose poudré dans un présentoir en bois" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Zineb Beauty Institut</h3>
+                            <p class="work-note">Un rose poudré, un portrait au trait et un QR code pour réserver son rendez-vous.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/Zineb-beauty-flyer.jpeg" alt="Flyer Zineb Beauty Institut" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Zineb Beauty, le flyer</h3>
+                            <p class="work-note">Le flyer qui accompagne les cartes, dans la même douceur de tons.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card is-tall" data-cat="signaletique identite" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/IMG_9353.jpg" alt="Enseigne intérieure Nupcibelle posée sur un mur de tasseaux de bois" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Signalétique · Identité visuelle · 2025</p>
+                            <h3 class="work-title">Nupcibelle</h3>
+                            <p class="work-note">Le monogramme NB posé sur tasseaux de bois, photographié juste avant l'ouverture de la boutique.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-cat="identite" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/elite-sport-casquette.jpeg" alt="Casquette blanche brodée du logo Élite Sport Club" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Identité visuelle · 2024</p>
+                            <h3 class="work-title">Élite, la broderie</h3>
+                            <p class="work-note">Le logo passé au fil et à l'aiguille. Une identité se juge aussi à ce qu'elle devient en broderie.</p>
+                        </div>
+                    </article>
+
+                    <article class="work-card" data-cat="logo" data-reveal>
+                        <div class="work-media">
+                            <img src="portfolio/AG-2M-METAL-LOGO.jpeg" alt="Logo circulaire A.G. 2M Métal avec un soudeur doré" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Logo · 2025</p>
+                            <h3 class="work-title">A.G. 2M Métal</h3>
+                            <p class="work-note">Un médaillon pour une entreprise de métallerie, avec le soudeur et sa gerbe d'étincelles dorées.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Études de cas -->
+                <div class="case-studies">
+                    <article class="case" data-reveal>
+                        <div class="case-media">
+                            <div class="ba-compare" id="ba-compare" role="slider" tabindex="0" aria-label="Comparateur entre deux pistes du logo R'Toiture, utilisez les flèches gauche et droite" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                                <img class="ba-img" src="portfolio/IMG_9762.jpg" alt="Première piste du logo R'Toiture, un cercle cuivré" draggable="false">
+                                <div class="ba-after">
+                                    <img class="ba-img" src="portfolio/IMG_9989.jpg" alt="Version finale du logo R'Toiture, un blason" draggable="false">
+                                </div>
+                                <div class="ba-handle" aria-hidden="true">
+                                    <span class="ba-handle-grip">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="8 5 3 12 8 19"/><polyline points="16 5 21 12 16 19"/></svg>
+                                    </span>
+                                </div>
+                                <span class="ba-label ba-label-before" aria-hidden="true">Piste initiale</span>
+                                <span class="ba-label ba-label-after" aria-hidden="true">Version finale</span>
+                            </div>
+                        </div>
+                        <div class="case-text">
+                            <p class="eyebrow">Étude de cas · Logo</p>
+                            <h3 class="case-title">R'Toiture, du cercle au blason</h3>
+                            <p>Robin est couvreur zingueur. Il voulait un logo qui inspire confiance au premier regard, parce que dans son métier on grimpe sur le toit des gens.</p>
+                            <p>La première piste posait le toit dans un cercle cuivré, simple et net. En discutant, on a compris qu'il fallait aller plus loin : le blason s'est imposé, parce qu'il raconte la protection. Le liseré cuivre est resté, en clin d'œil au zinc.</p>
+                            <p class="case-hint">Faites glisser le curseur pour comparer les deux pistes.</p>
+                        </div>
+                    </article>
+
+                    <article class="case case-reverse" data-reveal>
+                        <div class="case-media">
+                            <div class="mockup-slider" id="mockup-slider" aria-label="La marque Élite Sport Club en situation">
+                                <div class="mockup-track" id="mockup-track">
+                                    <figure class="mockup-slide">
+                                        <img src="portfolio/elite-sport-vitrine.jpeg" alt="Enseigne Élite Sport Club sur la façade du club" loading="lazy" draggable="false">
+                                        <figcaption>Sur la façade, en lettres découpées</figcaption>
+                                    </figure>
+                                    <figure class="mockup-slide">
+                                        <img src="portfolio/elite-sport-casquette.jpeg" alt="Casquette brodée Élite Sport Club" loading="lazy" draggable="false">
+                                        <figcaption>Brodé sur les casquettes de l'équipe</figcaption>
+                                    </figure>
+                                    <figure class="mockup-slide">
+                                        <img src="portfolio/elite-sport-gourde.jpeg" alt="Gourde Élite Sport Club" loading="lazy" draggable="false">
+                                        <figcaption>Sur les gourdes des adhérents</figcaption>
+                                    </figure>
+                                    <figure class="mockup-slide">
+                                        <img src="portfolio/elite-sport-tasse.jpeg" alt="Tasse Élite Sport Club" loading="lazy" draggable="false">
+                                        <figcaption>Sur la tasse du café d'après séance</figcaption>
+                                    </figure>
+                                    <figure class="mockup-slide">
+                                        <img src="portfolio/elite-sport-porte-cle.jpeg" alt="Porte-clés Élite Sport Club" loading="lazy" draggable="false">
+                                        <figcaption>Jusqu'au porte-clés du vestiaire</figcaption>
+                                    </figure>
+                                </div>
+                                <div class="mockup-nav">
+                                    <button type="button" class="mockup-btn" id="mockup-prev" aria-label="Image précédente">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                                    </button>
+                                    <button type="button" class="mockup-btn" id="mockup-next" aria-label="Image suivante">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="case-text">
+                            <p class="eyebrow">Étude de cas · Identité visuelle</p>
+                            <h3 class="case-title">Élite Sport Club, une marque qui vit partout</h3>
+                            <p>Un club de sport qui ouvre ses portes a besoin de bien plus qu'un logo. L'identité devait tenir sur une façade de plusieurs mètres comme sur un porte-clés.</p>
+                            <p>Le point sur le i devient un ballon, le S s'étire comme un sprint. On a ensuite décliné la marque sur tout ce que les adhérents touchent au quotidien : casquette, gourde, tasse, vestiaire. C'est là qu'une identité prend corps.</p>
+                            <p class="case-hint">Faites défiler les images pour voir la marque en situation.</p>
+                        </div>
+                    </article>
+
+                    <article class="case" data-reveal>
+                        <div class="case-media">
+                            <div class="tilt-scene">
+                                <div class="tilt-card" id="tilt-card">
+                                    <img src="portfolio/Classy-caftan-carte-viste.jpeg" alt="Carte de visite Classy Caftan avec dorures, en relief" draggable="false">
+                                    <div class="tilt-shine" aria-hidden="true"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="case-text">
+                            <p class="eyebrow">Étude de cas · Print</p>
+                            <h3 class="case-title">Classy Caftan, le papier comme matière</h3>
+                            <p>Pour cette maison de location de caftans, tout devait évoquer le tissu : un papier taupe légèrement grainé, un caftan dessiné au fil d'or, un lettrage inspiré des maisons de couture.</p>
+                            <p>Le print, c'est le seul support que vos clients gardent en main. Le grammage, la texture et la dorure font autant le message que le texte imprimé dessus.</p>
+                            <p class="case-hint">Survolez la carte, elle réagit au mouvement.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Processus créatif -->
+                <div class="process">
+                    <div class="process-head" data-reveal>
+                        <p class="eyebrow">Ma méthode</p>
+                        <h3 class="case-title">De l'idée aux fichiers prêts à imprimer</h3>
+                    </div>
+                    <div class="process-body">
+                        <ol class="process-steps">
+                            <li class="process-step" data-reveal>
+                                <span class="step-num">1</span>
+                                <h4 class="step-title">Brief et stratégie</h4>
+                                <p class="step-text">On commence par parler de vous : votre activité, vos clients, ce qui vous distingue. C'est cette matière qui nourrit tout le reste.</p>
+                            </li>
+                            <li class="process-step" data-reveal>
+                                <span class="step-num">2</span>
+                                <h4 class="step-title">Moodboard et concepts</h4>
+                                <p class="step-text">Je rassemble des ambiances, des couleurs et des typographies, puis je vous propose des pistes créatives argumentées.</p>
+                            </li>
+                            <li class="process-step" data-reveal>
+                                <span class="step-num">3</span>
+                                <h4 class="step-title">Création et ajustements</h4>
+                                <p class="step-text">On affine la piste retenue ensemble, par allers-retours, jusqu'à ce que le résultat vous ressemble vraiment.</p>
+                            </li>
+                            <li class="process-step" data-reveal>
+                                <span class="step-num">4</span>
+                                <h4 class="step-title">Livraison des fichiers</h4>
+                                <p class="step-text">Vous recevez tous les formats utiles : impression, web, réseaux sociaux, avec les couleurs et polices documentées.</p>
+                            </li>
+                        </ol>
+                        <figure class="process-video" data-reveal>
+                            <video src="portfolio/57DB1CCF-07C6-48F0-A031-3099CDDF6EA0.mov" muted loop autoplay playsinline preload="metadata" aria-label="Vidéo d'une carte de visite Nupcibelle fraîchement imprimée, tenue en main">
+                                <p>Votre navigateur ne supporte pas les vidéos HTML5.</p>
+                            </video>
+                            <figcaption>Le moment préféré : la carte imprimée, enfin en main.</figcaption>
+                        </figure>
+                    </div>
                 </div>
             </div>
         </section>
@@ -261,12 +520,19 @@
         <!-- About Section -->
         <section id="about" class="about">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Qui suis-je ?</h2>
-                    <div class="about-description">
-                        <p>Passionnée par l'art visuel et la communication depuis toujours, je suis une graphiste freelance spécialisée dans la création d'identités visuelles uniques et impactantes.</p>
+                <div class="about-grid">
+                    <figure class="about-portrait" data-reveal>
+                        <div class="about-portrait-frame">
+                            <img src="image/Dessin-portrait-graphykha.jpeg" alt="Portrait dessiné de Graphykha, graphiste freelance, souriante avec un foulard et des lunettes teintées de vert" loading="lazy">
+                        </div>
+                        <figcaption class="about-portrait-cap">Graphykha, à l'atelier</figcaption>
+                    </figure>
+                    <div class="about-body" data-reveal>
+                        <p class="eyebrow">03 · À propos</p>
+                        <h2 class="section-title">Qui suis-je&nbsp;?</h2>
+                        <p class="about-lead">Passionnée par l'art visuel et la communication depuis toujours, je suis une graphiste freelance spécialisée dans la création d'identités visuelles uniques et impactantes.</p>
                         <p>Grâce à mon expérience dans le domaine, j'accompagne entreprises, entrepreneurs et associations dans la concrétisation de leurs projets créatifs. Mon approche allie créativité, stratégie et expertise technique pour créer des designs qui marquent et convertissent.</p>
-                        <p>Chaque projet est une nouvelle aventure créative où j'écoute, comprends et traduis visuellement l'essence de votre marque. Mon objectif : vous offrir des créations qui vous ressemblent et qui font la différence.</p>
+                        <p>Chaque projet est une nouvelle aventure créative où j'écoute, comprends et traduis visuellement l'essence de votre marque. Mon objectif&nbsp;: vous offrir des créations qui vous ressemblent et qui font la différence.</p>
                     </div>
                 </div>
             </div>
@@ -275,79 +541,63 @@
         <!-- Contact Section -->
         <section id="contact" class="contact">
             <div class="container">
-                <div class="section-header">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">04 · Contact</p>
                     <h2 class="section-title">Contactez-moi pour votre projet</h2>
-                    <p class="section-subtitle">Prêt à donner vie à vos idées ? Discutons de votre projet créatif</p>
+                    <p class="section-subtitle">Prêt à donner vie à vos idées&nbsp;? Discutons de votre projet créatif.</p>
                 </div>
                 <div class="contact-content">
-                    <div class="contact-info">
+                    <div class="contact-info" data-reveal>
                         <div class="contact-item">
-                            <div class="contact-icon">📞</div>
-                            <div class="contact-details">
-                                <h3>Téléphone</h3>
-                                <a href="tel:0778638195">07 78 63 81 95</a>
-                            </div>
+                            <p class="contact-label">Téléphone</p>
+                            <a href="tel:0778638195" class="contact-value">07 78 63 81 95</a>
                         </div>
                         <div class="contact-item">
-                            <div class="contact-icon">✉️</div>
-                            <div class="contact-details">
-                                <h3>Email</h3>
-                                <a href="mailto:contact@graphykha.fr">contact@graphykha.fr</a>
-                            </div>
+                            <p class="contact-label">Email</p>
+                            <a href="mailto:contact@graphykha.fr" class="contact-value">contact@graphykha.fr</a>
                         </div>
                         <div class="contact-item">
-                            <div class="contact-icon">⏰</div>
-                            <div class="contact-details">
-                                <h3>Disponibilité</h3>
-                                <p>Lun - Ven : 9h - 18h</p>
-                            </div>
+                            <p class="contact-label">Disponibilité</p>
+                            <p class="contact-value">Du lundi au vendredi, 9h à 18h</p>
                         </div>
                     </div>
-                    <form class="contact-form" id="contactForm">
+                    <form class="contact-form" id="contactForm" data-reveal novalidate>
                         <!-- Formulaire optimisé pour Resend -->
-                        
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Nom complet *</label>
-                                <input type="text" id="name" name="name" required 
-                                       autocomplete="name" 
-                                       aria-describedby="name-error"
-                                       pattern="[A-Za-zÀ-ÿ\s]{2,50}"
-                                       title="Veuillez entrer un nom valide (2-50 caractères)">
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <input type="text" id="name" name="name" required placeholder=" "
+                                       autocomplete="name" aria-describedby="name-error"
+                                       pattern="[A-Za-zÀ-ÿ\s\-]{2,50}">
+                                <label for="name" class="field-label">Nom complet *</label>
+                                <span class="field-line" aria-hidden="true"></span>
                                 <span class="field-error" id="name-error"></span>
                             </div>
-                            <div class="form-group">
-                                <label for="email">Adresse e-mail *</label>
-                                <input type="email" id="email" name="email" required 
-                                       autocomplete="email" 
-                                       aria-describedby="email-error"
-                                       title="Veuillez entrer une adresse e-mail valide">
+                            <div class="field">
+                                <input type="email" id="email" name="email" required placeholder=" "
+                                       autocomplete="email" aria-describedby="email-error">
+                                <label for="email" class="field-label">Adresse e-mail *</label>
+                                <span class="field-line" aria-hidden="true"></span>
                                 <span class="field-error" id="email-error"></span>
                             </div>
-                        </div>
-                        
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="phone">Téléphone</label>
-                                <input type="tel" id="phone" name="phone" 
-                                       autocomplete="tel" 
-                                       aria-describedby="phone-error"
-                                       pattern="[0-9\s\+\-\(\)]{10,20}"
-                                       title="Format accepté: 07 78 63 81 95 ou +33 7 78 63 81 95">
+                            <div class="field">
+                                <input type="tel" id="phone" name="phone" placeholder=" "
+                                       autocomplete="tel" aria-describedby="phone-error"
+                                       pattern="[0-9\s\+\-\(\)]{10,20}">
+                                <label for="phone" class="field-label">Téléphone</label>
+                                <span class="field-line" aria-hidden="true"></span>
                                 <span class="field-error" id="phone-error"></span>
                             </div>
-                            <div class="form-group">
-                                <label for="company">Entreprise/Organisation</label>
-                                <input type="text" id="company" name="company" 
-                                       autocomplete="organization"
-                                       maxlength="100"
-                                       title="Nom de votre entreprise ou organisation (optionnel)">
+                            <div class="field">
+                                <input type="text" id="company" name="company" placeholder=" "
+                                       autocomplete="organization" maxlength="100">
+                                <label for="company" class="field-label">Entreprise / organisation</label>
+                                <span class="field-line" aria-hidden="true"></span>
                             </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="subject">Type de projet *</label>
-                            <select id="subject" name="project_type" required aria-describedby="subject-error">
+
+                        <div class="field field-full field-select" data-select>
+                            <select id="subject" name="project_type" required aria-describedby="subject-error" tabindex="-1">
                                 <option value="">Sélectionnez le type de projet</option>
                                 <option value="identite-visuelle-complete">Création d'identité visuelle complète</option>
                                 <option value="logo-conception">Conception de logo sur-mesure</option>
@@ -355,80 +605,74 @@
                                 <option value="supports-communication">Cartes de visite et supports de communication</option>
                                 <option value="mise-en-page">Mise en page de documents (brochures, flyers)</option>
                                 <option value="qr-code-design">Génération de QR Code design</option>
-                                <option value="consultation">Consultation/Conseil en design</option>
+                                <option value="consultation">Consultation / conseil en design</option>
                                 <option value="autre">Autre projet créatif</option>
                             </select>
                             <span class="field-error" id="subject-error"></span>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="budget">Budget approximatif</label>
-                            <select id="budget" name="budget">
-                                <option value="">Sélectionnez votre budget (optionnel)</option>
-                                <option value="moins-500">Moins de 500€</option>
-                                <option value="500-1000">500€ - 1 000€</option>
-                                <option value="1000-2500">1 000€ - 2 500€</option>
-                                <option value="2500-5000">2 500€ - 5 000€</option>
-                                <option value="plus-5000">Plus de 5 000€</option>
-                                <option value="a-discuter">À discuter</option>
-                            </select>
+
+                        <div class="form-grid">
+                            <div class="field field-select" data-select>
+                                <select id="budget" name="budget" tabindex="-1">
+                                    <option value="">Budget approximatif</option>
+                                    <option value="moins-500">Moins de 500 €</option>
+                                    <option value="500-1000">500 € à 1 000 €</option>
+                                    <option value="1000-2500">1 000 € à 2 500 €</option>
+                                    <option value="2500-5000">2 500 € à 5 000 €</option>
+                                    <option value="plus-5000">Plus de 5 000 €</option>
+                                    <option value="a-discuter">À discuter ensemble</option>
+                                </select>
+                            </div>
+                            <div class="field field-select" data-select>
+                                <select id="timeline" name="timeline" tabindex="-1">
+                                    <option value="">Délai souhaité</option>
+                                    <option value="urgent">Urgent, moins de 2 semaines</option>
+                                    <option value="court">Court terme, 2 à 4 semaines</option>
+                                    <option value="moyen">Moyen terme, 1 à 2 mois</option>
+                                    <option value="long">Long terme, plus de 2 mois</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
                         </div>
-                        
-                        <div class="form-group">
-                            <label for="timeline">Délai souhaité</label>
-                            <select id="timeline" name="timeline">
-                                <option value="">Sélectionnez le délai (optionnel)</option>
-                                <option value="urgent">Urgent (moins de 2 semaines)</option>
-                                <option value="court">Court terme (2-4 semaines)</option>
-                                <option value="moyen">Moyen terme (1-2 mois)</option>
-                                <option value="long">Long terme (plus de 2 mois)</option>
-                                <option value="flexible">Flexible</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="message">Décrivez votre projet *</label>
-                            <textarea id="message" name="message" rows="6" required 
-                                      aria-describedby="message-error"
-                                      placeholder="Décrivez votre projet, vos besoins, vos objectifs, votre secteur d'activité, votre cible, vos préférences esthétiques..."
-                                      minlength="20"
-                                      maxlength="2000"
-                                      title="Décrivez votre projet en détail (20-2000 caractères)"></textarea>
+
+                        <div class="field field-full field-area">
+                            <textarea id="message" name="message" rows="6" required placeholder=" "
+                                      aria-describedby="message-error" minlength="20" maxlength="2000"></textarea>
+                            <label for="message" class="field-label">Décrivez votre projet *</label>
+                            <span class="field-line" aria-hidden="true"></span>
                             <span class="field-error" id="message-error"></span>
-                            <small class="char-counter">0/2000 caractères</small>
+                            <small class="char-counter">0 / 2000 caractères</small>
                         </div>
-                        
-                        <div class="form-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="consent" name="consent" required 
-                                       aria-describedby="consent-error" class="checkbox-input">
-                                J'accepte que mes données soient utilisées pour me recontacter concernant ma demande *
-                            </label>
-                            <span class="field-error" id="consent-error"></span>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="newsletter" name="newsletter" class="checkbox-input">
-                                Je souhaite recevoir des informations sur les nouveautés et conseils créatifs (optionnel)
-                            </label>
-                        </div>
-                        
-                        <button type="submit" class="cta-button primary form-submit">
-                            <span class="button-text">Envoyer ma demande</span>
-                            <span class="button-loader" style="display: none;">
-                                <svg width="20" height="20" viewBox="0 0 50 50">
-                                    <circle cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="31.416" stroke-dashoffset="31.416">
-                                        <animate attributeName="stroke-dasharray" dur="2s" values="0 31.416;15.708 15.708;0 31.416" repeatCount="indefinite"/>
-                                        <animate attributeName="stroke-dashoffset" dur="2s" values="0;-15.708;-31.416" repeatCount="indefinite"/>
-                                    </circle>
-                                </svg>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="consent" name="consent" required
+                                   aria-describedby="consent-error" class="checkbox-input">
+                            <span class="checkbox-box" aria-hidden="true"></span>
+                            <span>J'accepte que mes données soient utilisées pour me recontacter concernant ma demande *</span>
+                        </label>
+                        <span class="field-error" id="consent-error"></span>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter" name="newsletter" class="checkbox-input">
+                            <span class="checkbox-box" aria-hidden="true"></span>
+                            <span>Je souhaite recevoir des nouveautés et conseils créatifs (optionnel)</span>
+                        </label>
+
+                        <button type="submit" class="submit-btn" data-state="idle">
+                            <span class="submit-label">
+                                Envoyer ma demande
+                                <span class="submit-arrow" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
+                            </span>
+                            <span class="submit-spinner" aria-hidden="true"></span>
+                            <span class="submit-success" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Message envoyé
                             </span>
                         </button>
-                        
-                        <p class="form-note">
-                            <small>* Champs obligatoires. Vos données sont protégées et ne seront jamais partagées avec des tiers.</small>
-                        </p>
+
+                        <p class="form-note">* Champs obligatoires. Vos données restent confidentielles et ne sont jamais partagées.</p>
                     </form>
                 </div>
             </div>
@@ -482,11 +726,11 @@
                     <a href="mentions-legales.html">Mentions légales</a>
                     <a href="politique-confidentialite.html">Politique de confidentialité</a>
                 </div>
-                <p class="footer-copyright">© 2025 Graphykha. Tous droits réservés.</p>
+                <p class="footer-copyright">© 2026 Graphykha. Tous droits réservés.</p>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
 </body>
-</html> 
+</html>
