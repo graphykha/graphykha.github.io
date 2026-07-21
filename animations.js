@@ -47,19 +47,25 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
                 const cleanups = [];
 
                 // ------------------------------------------------
-                // Lenis : scroll doux piloté par le ticker GSAP
+                // Lenis : scroll doux, desktop uniquement.
+                // Sur tactile, Lenis se désynchronise du scroll natif
+                // (lenis.scroll reste à 0) et ScrollTrigger ne reçoit
+                // plus d'updates : les sections restaient invisibles.
+                // Sur mobile, ScrollTrigger écoute le scroll natif.
                 // ------------------------------------------------
-                const lenis = new Lenis({ autoRaf: false, lerp: 0.12 });
-                window.lenis = lenis;
-                lenis.on('scroll', ScrollTrigger.update);
-                const raf = (time) => lenis.raf(time * 1000);
-                gsap.ticker.add(raf);
-                gsap.ticker.lagSmoothing(0);
-                cleanups.push(() => {
-                    gsap.ticker.remove(raf);
-                    lenis.destroy();
-                    window.lenis = null;
-                });
+                if (desktop && fine) {
+                    const lenis = new Lenis({ autoRaf: false, lerp: 0.12 });
+                    window.lenis = lenis;
+                    lenis.on('scroll', ScrollTrigger.update);
+                    const raf = (time) => lenis.raf(time * 1000);
+                    gsap.ticker.add(raf);
+                    gsap.ticker.lagSmoothing(0);
+                    cleanups.push(() => {
+                        gsap.ticker.remove(raf);
+                        lenis.destroy();
+                        window.lenis = null;
+                    });
+                }
 
                 // ------------------------------------------------
                 // Barre de progression du scroll
@@ -109,6 +115,43 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
                         }
                     );
                 });
+
+                // ------------------------------------------------
+                // Filet de sécurité : si un reveal n'a pas joué alors
+                // que l'élément est dans le viewport (trigger raté,
+                // scroll très rapide, environnement inattendu), on le
+                // rend visible immédiatement. Personne ne doit jamais
+                // voir une section blanche.
+                // ------------------------------------------------
+                function revealNow(el) {
+                    gsap.killTweensOf(el);
+                    el.classList.add('is-visible');
+                    el.style.willChange = '';
+                    gsap.set(el, { clearProps: 'all' });
+                }
+
+                function safetyCheck() {
+                    const limit = innerHeight * 0.98;
+                    document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el => {
+                        const r = el.getBoundingClientRect();
+                        if (r.top < limit && r.bottom > 0 && getComputedStyle(el).opacity === '0' && !gsap.isTweening(el)) {
+                            revealNow(el);
+                        }
+                    });
+                }
+
+                {
+                    const ac = new AbortController();
+                    let throttled = false;
+                    window.addEventListener('scroll', () => {
+                        if (throttled) return;
+                        throttled = true;
+                        setTimeout(() => { throttled = false; safetyCheck(); }, 250);
+                    }, { passive: true, signal: ac.signal });
+                    const interval = setInterval(safetyCheck, 2000);
+                    const firstPass = setTimeout(safetyCheck, 1200);
+                    cleanups.push(() => { ac.abort(); clearInterval(interval); clearTimeout(firstPass); });
+                }
 
                 // ------------------------------------------------
                 // Hero : zoom cinématique de l'arche au scroll
