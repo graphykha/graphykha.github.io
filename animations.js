@@ -202,7 +202,7 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
                 // Parallaxe discret (amplitude sous 60px)
                 // ------------------------------------------------
                 const drift = desktop ? 1 : 0.5;
-                [['.about-portrait', 34], ['.contact-info', 20]].forEach(([sel, amp]) => {
+                [['.about-portrait', 34], ['.process-video', 26], ['.contact-info', 20]].forEach(([sel, amp]) => {
                     const el = document.querySelector(sel);
                     if (!el) return;
                     gsap.fromTo(el, { y: amp * drift }, {
@@ -261,58 +261,6 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
                         tl.fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.2, ease: EASE, clearProps: 'transform' }, 0);
                     }
                 });
-
-                // ------------------------------------------------
-                // Interlude vidéo : la carte Nupcibelle prend l'écran.
-                // Sticky (équivalent pin, fiable avec Lenis) + scrub qui
-                // n'anime que clip-path et transform. Sans GSAP ni .vt-on,
-                // la section reste un simple bloc statique visible.
-                // ------------------------------------------------
-                const vt = document.querySelector('.video-takeover');
-                if (vt) {
-                    vt.classList.add('vt-on');
-                    const frame = vt.querySelector('.vt-frame');
-                    const vid = vt.querySelector('.vt-video');
-                    const cap = vt.querySelector('.vt-caption');
-
-                    // Fenêtre de départ plus généreuse sur mobile (écran étroit)
-                    const startClip = desktop
-                        ? 'inset(18% 24% round 28px)'
-                        : 'inset(14% 9% round 20px)';
-
-                    const tl = gsap.timeline({
-                        scrollTrigger: {
-                            trigger: vt,
-                            start: 'top top',
-                            end: 'bottom bottom',
-                            scrub: desktop ? 0.5 : true,
-                            onToggle(self) {
-                                frame.style.willChange = self.isActive ? 'clip-path' : '';
-                                vid.style.willChange = self.isActive ? 'transform' : '';
-                            }
-                        }
-                    });
-
-                    tl.fromTo(frame,
-                        { clipPath: startClip },
-                        { clipPath: 'inset(0% 0% round 0px)', ease: 'power2.inOut', duration: 1 },
-                        0
-                    );
-                    tl.fromTo(vid,
-                        { scale: 1.08 },
-                        { scale: 1, ease: 'power2.inOut', duration: 1 },
-                        0
-                    );
-                    if (cap) {
-                        tl.fromTo(cap, { opacity: 0, y: 14 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.25 }, 0.6);
-                    }
-
-                    cleanups.push(() => {
-                        vt.classList.remove('vt-on');
-                        frame.style.willChange = '';
-                        vid.style.willChange = '';
-                    });
-                }
 
                 // ------------------------------------------------
                 // Portfolio : petit rebond au clic
