@@ -92,7 +92,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -477,6 +477,25 @@
                     </article>
                 </div>
 
+                <!-- Interlude vidéo : la carte Nupcibelle prend l'écran -->
+                <div class="video-takeover" id="video-takeover">
+                    <div class="vt-sticky">
+                        <figure class="vt-frame">
+                            <video class="vt-video"
+                                   muted loop autoplay playsinline
+                                   preload="metadata"
+                                   poster="portfolio/processus-poster.jpg"
+                                   aria-label="Vidéo d'une carte de visite Nupcibelle fraîchement imprimée, tenue en main">
+                                <source src="portfolio/processus.webm" type="video/webm">
+                                <source src="portfolio/processus.mp4" type="video/mp4">
+                                <source src="portfolio/57DB1CCF-07C6-48F0-A031-3099CDDF6EA0.mov" type="video/quicktime">
+                                <p>Votre navigateur ne supporte pas les vidéos HTML5.</p>
+                            </video>
+                            <figcaption class="vt-caption">Le moment préféré : la carte imprimée, enfin en main.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+
                 <!-- Processus créatif -->
                 <div class="process">
                     <div class="process-head" data-reveal>
@@ -506,12 +525,6 @@
                                 <p class="step-text">Vous recevez tous les formats utiles : impression, web, réseaux sociaux, avec les couleurs et polices documentées.</p>
                             </li>
                         </ol>
-                        <figure class="process-video" data-reveal>
-                            <video src="portfolio/57DB1CCF-07C6-48F0-A031-3099CDDF6EA0.mov" muted loop autoplay playsinline preload="metadata" aria-label="Vidéo d'une carte de visite Nupcibelle fraîchement imprimée, tenue en main">
-                                <p>Votre navigateur ne supporte pas les vidéos HTML5.</p>
-                            </video>
-                            <figcaption>Le moment préféré : la carte imprimée, enfin en main.</figcaption>
-                        </figure>
                     </div>
                 </div>
             </div>
@@ -736,7 +749,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
-    <script src="animations.js?v=4"></script>
-    <script src="script.js?v=4"></script>
+    <script src="animations.js?v=5"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>
