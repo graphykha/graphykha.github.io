@@ -22,6 +22,9 @@ function toggleMobileMenu() {
     document.body.classList.toggle('menu-open', isOpen);
     hamburger.setAttribute('aria-expanded', String(isOpen));
     hamburger.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+    if (window.lenis) {
+        isOpen ? window.lenis.stop() : window.lenis.start();
+    }
 }
 
 function closeMobileMenu() {
@@ -30,6 +33,7 @@ function closeMobileMenu() {
     document.body.classList.remove('menu-open');
     hamburger.setAttribute('aria-expanded', 'false');
     hamburger.setAttribute('aria-label', 'Ouvrir le menu');
+    if (window.lenis) window.lenis.start();
 }
 
 if (hamburger && navMenu) {
@@ -49,6 +53,12 @@ function smoothScrollTo(targetId) {
     const targetElement = document.getElementById(targetId);
     if (targetElement) {
         const targetPosition = targetElement.offsetTop - 90;
+
+        // Lenis prend la main quand les animations GSAP sont actives
+        if (window.lenis) {
+            window.lenis.scrollTo(targetPosition);
+            return;
+        }
 
         window.scrollTo({
             top: targetPosition,
@@ -116,6 +126,7 @@ function initHeroTitleReveal() {
 // Hero — parallaxe souris sur le visuel
 // ============================
 function initHeroParallax() {
+    if (window.__GK_GSAP) return; // géré par animations.js
     if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
 
     const hero = document.querySelector('.hero');
@@ -160,6 +171,7 @@ function initHeroParallax() {
 // Reveals au défilement
 // ============================
 function initScrollReveals() {
+    if (window.__GK_GSAP) return; // géré par animations.js
     const elements = document.querySelectorAll('[data-reveal]');
     if (!elements.length) return;
 
