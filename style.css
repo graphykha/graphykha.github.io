@@ -1996,6 +1996,124 @@ html.gsap-on {
 }
 
 /* ============================
+   Pages projet (/projets/<slug>/)
+   ============================ */
+.project-page main {
+    padding: 150px 0 var(--section-padding);
+}
+
+.pp-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    padding: 8px 0;
+}
+
+.pp-back:hover {
+    color: var(--sage);
+}
+
+.pp-head {
+    max-width: 720px;
+    margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.pp-title {
+    margin-bottom: 14px;
+}
+
+.pp-client {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--sage);
+}
+
+.pp-cover {
+    margin: 0 0 clamp(40px, 6vw, 72px);
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--sand-light);
+}
+
+.pp-cover img {
+    width: 100%;
+    max-height: 72vh;
+    object-fit: cover;
+}
+
+.pp-body {
+    max-width: 680px;
+    margin-bottom: clamp(48px, 7vw, 90px);
+}
+
+.pp-body p {
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.pp-lead {
+    margin-bottom: 26px !important;
+}
+
+.pp-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: clamp(56px, 8vw, 100px);
+}
+
+.pp-media {
+    margin: 0;
+}
+
+.pp-media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--sand-light);
+}
+
+.pp-media figcaption {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--ink-soft);
+}
+
+.pp-cta {
+    border-top: 1px solid var(--line);
+    padding-top: clamp(36px, 5vw, 56px);
+}
+
+.pp-cta .case-title {
+    margin-bottom: 22px;
+}
+
+.pp-footer {
+    padding-top: 24px;
+}
+
+/* Carte de la home : lien étiré vers la page projet */
+.work-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: var(--radius);
+}
+
+.work-link:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: -2px;
+}
+
+/* ============================
    Accessibilité — mouvement réduit
    ============================ */
 @media (prefers-reduced-motion: reduce) {

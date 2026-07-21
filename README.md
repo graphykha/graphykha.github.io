@@ -186,3 +186,6 @@ Design et contenus protégés par le droit d'auteur.
 **Développé avec ❤️ pour Graphykha**
 
 *Site créé en respectant les meilleures pratiques web modernes et l'identité visuelle unique de la marque.* 
+## Ajouter un projet au portfolio
+
+Ajouter une entrée dans `content/projects.mjs` puis lancer `npm run build:projets` : la page `/projets/<slug>/` est générée automatiquement (pensez à l'ajouter au `sitemap.xml`).
