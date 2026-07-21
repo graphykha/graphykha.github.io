@@ -1298,19 +1298,47 @@ a.contact-value:hover {
                 0 1px 0 rgba(255, 255, 255, 0.6) inset;
 }
 
-/* Voile décoratif derrière le verre pour donner de la matière au flou */
-.contact-form::before {
-    content: '';
+/* ------------------------------------------------
+   Filament lumineux qui fait le tour du formulaire.
+
+   Le halo suit le contour arrondi via offset-path, et le
+   conteneur le rogne pour qu'il épouse le bord de l'intérieur.
+   z-index négatif : il passe au-dessus du fond du verre mais
+   toujours sous les champs, sans créer de contexte
+   d'empilement sur eux (les menus déroulants restent libres).
+   ------------------------------------------------ */
+.form-trail {
     position: absolute;
+    inset: 0;
     z-index: -1;
-    top: -60px;
-    right: -40px;
-    width: 260px;
-    height: 260px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(139, 154, 140, 0.5), transparent 70%);
-    filter: blur(10px);
+    border-radius: inherit;
+    overflow: hidden;
     pointer-events: none;
+}
+
+/* Sans offset-path, aucun halo : le formulaire reste simplement net */
+@supports (offset-path: rect(0 auto auto 0 round 20px)) {
+    .form-trail::before {
+        content: '';
+        position: absolute;
+        width: 116px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        /* Cœur net sur la ligne du bord, halo qui s'éteint vite */
+        background: radial-gradient(circle at center,
+            rgba(88, 110, 90, 0.8) 0%,
+            rgba(88, 110, 90, 0.42) 22%,
+            rgba(139, 154, 140, 0.16) 45%,
+            rgba(139, 154, 140, 0) 70%);
+        offset-path: rect(0 auto auto 0 round 20px);
+        offset-distance: 0%;
+        offset-rotate: 0deg;
+        animation: formTrail 11s linear infinite;
+    }
+}
+
+@keyframes formTrail {
+    to { offset-distance: 100%; }
 }
 
 .form-grid {
@@ -2088,6 +2116,11 @@ html.gsap-on {
         opacity: 1;
         transform: none;
     }
+
+    /* Halo décoratif : rien qui tourne en boucle */
+    .form-trail {
+        display: none;
+    }
 }
 
 /* ============================
@@ -2368,6 +2401,11 @@ html.gsap-on {
 
     .contact-form {
         padding: 28px 20px;
+    }
+
+    /* Halo proportionné à la largeur réduite du formulaire */
+    .form-trail::before {
+        width: 100px;
     }
 
     .form-grid {
