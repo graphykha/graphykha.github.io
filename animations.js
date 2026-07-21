@@ -19,6 +19,10 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
     // Enregistrement des plugins, une seule fois
     gsap.registerPlugin(ScrollTrigger, SplitText);
 
+    // iOS : la barre d'adresse déclenche des resize à chaque scroll,
+    // ce qui recalcule les triggers en plein défilement
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     // Neutralise les transitions CSS des reveals natifs (GSAP prend la main)
     document.documentElement.classList.add('gsap-on');
 
@@ -134,7 +138,9 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
                     const limit = innerHeight * 0.98;
                     document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(el => {
                         const r = el.getBoundingClientRect();
-                        if (r.top < limit && r.bottom > 0 && getComputedStyle(el).opacity === '0' && !gsap.isTweening(el)) {
+                        // Dans le viewport OU déjà dépassé (scroll rapide qui a
+                        // sauté le trigger) : dans les deux cas, on révèle.
+                        if (r.top < limit && getComputedStyle(el).opacity === '0' && !gsap.isTweening(el)) {
                             revealNow(el);
                         }
                     });
@@ -208,8 +214,11 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
 
                 // ------------------------------------------------
                 // Grands titres : lignes masquées en cascade (SplitText)
+                // Desktop uniquement : le masque cache le texte tant que
+                // le trigger n'a pas joué, on ne prend pas ce risque sur
+                // mobile où les titres restent simplement visibles.
                 // ------------------------------------------------
-                if (!titlesSplit) {
+                if (desktop && !titlesSplit) {
                     titlesSplit = true;
                     document.fonts.ready.then(() => {
                         document.querySelectorAll('.section-title, .case-title').forEach(el => {
@@ -234,8 +243,9 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
 
                 // ------------------------------------------------
                 // Images : révélées par masque + zoom léger (une fois)
+                // Desktop uniquement, même logique de prudence que les titres
                 // ------------------------------------------------
-                document.querySelectorAll('.work-media, .about-portrait-frame, .case-media').forEach(wrap => {
+                if (desktop) document.querySelectorAll('.work-media, .about-portrait-frame, .case-media').forEach(wrap => {
                     if (wrap.dataset.imgRevealed) return;
                     wrap.dataset.imgRevealed = '1';
                     const img = wrap.querySelector('img, video');
@@ -321,7 +331,8 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
             }
         );
 
-        // Recalcule les positions après le chargement des images lourdes
+        // Recalcule les positions après le chargement des fonts puis des images
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
         window.addEventListener('load', () => ScrollTrigger.refresh());
     });
 })();

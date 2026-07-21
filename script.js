@@ -175,10 +175,15 @@ function initScrollReveals() {
     const elements = document.querySelectorAll('[data-reveal]');
     if (!elements.length) return;
 
+    // Sans moteur d'animation possible, on ne cache jamais rien :
+    // le CSS laisse tout visible par défaut (règle de sécurité).
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         elements.forEach(el => el.classList.add('is-visible'));
         return;
     }
+
+    // L'état caché n'existe qu'à partir d'ici, une fois l'observer garanti
+    document.documentElement.classList.add('reveal-io');
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
