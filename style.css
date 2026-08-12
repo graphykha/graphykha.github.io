@@ -1844,6 +1844,21 @@ a.contact-value:hover {
     font-size: 0.88rem;
 }
 
+.footer-credit {
+    opacity: 0.75;
+}
+
+.footer-credit a {
+    color: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+.footer-credit a:hover {
+    color: var(--paper);
+    border-bottom-color: currentColor;
+}
+
 /* ============================
    Animations GSAP (classe .gsap-on posée par animations.js)
    ============================ */

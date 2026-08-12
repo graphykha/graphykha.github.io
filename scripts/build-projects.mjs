@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://graphykha.fr';
-const CSS_VERSION = 'v=8';
+const CSS_VERSION = 'v=9';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -137,7 +137,7 @@ ${galleryHtml}
                     <a href="/mentions-legales.html">Mentions légales</a>
                     <a href="/politique-confidentialite.html">Politique de confidentialité</a>
                 </div>
-                <p class="footer-copyright">© 2026 Graphykha. Tous droits réservés.</p>
+                <p class="footer-copyright">© 2026 Graphykha. Tous droits réservés. <span class="footer-credit">Créé par <a href="https://tblt.site" target="_blank" rel="noopener">tblt</a></span></p>
             </div>
         </div>
     </footer>
