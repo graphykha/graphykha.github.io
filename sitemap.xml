@@ -18,11 +18,11 @@
   <!-- Pages projet -->
   <url>
     <loc>https://graphykha.fr/projets/r-toiture/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://graphykha.fr/portfolio/CARTE%20VISTE%20R%20TOITURE%20AYMEN.jpg</image:loc>
+      <image:loc>https://graphykha.fr/portfolio/projets/r-toiture/01-rtoiture-cartes-de-visite.jpg</image:loc>
       <image:caption>Cartes de visite R'Toiture réalisées par Graphykha</image:caption>
     </image:image>
   </url>
@@ -38,11 +38,11 @@
   </url>
   <url>
     <loc>https://graphykha.fr/projets/2i-gestion/</loc>
-    <lastmod>2026-07-21</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://graphykha.fr/portfolio/2i-gestion-identite-visuelle.jpeg</image:loc>
+      <image:loc>https://graphykha.fr/portfolio/projets/2i-gestion/01-2igestion-cartes-de-visite.jpg</image:loc>
       <image:caption>Identité visuelle 2i Gestion réalisée par Graphykha</image:caption>
     </image:image>
   </url>

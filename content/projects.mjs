@@ -16,29 +16,130 @@
  * @property {string[]} blocks        Paragraphes du récit
  * @property {string} metaTitle       Balise title unique
  * @property {string} metaDescription Meta description unique
+ *
+ * FORMAT "ÉTUDE DE CAS" (modèle envoyé par Graphykha, à privilégier) :
+ * @property {string} [kind]          Type de mission (ex. Identité visuelle complète)
+ * @property {string} [filter]        Filtre du portfolio : identite | logo | print | signaletique
+ * @property {{image: {src,alt,width,height}, subtitle: string, excerpt: string}} [card]
+ *           Carte cliquable du portfolio (bouton « Découvrir le projet »)
+ * @property {{title: string, paragraphs?: string[], bullets?: string[],
+ *             images?: {src,alt,caption?,width,height}[]}[]} [sections]
+ *           Plan fixe : Le client, Sa demande, Mes choix créatifs, Ce que j'ai livré,
+ *           (partie bonus), Le résultat. Les images suivent leur section, dans l'ordre.
+ *           Puces « Intitulé : texte » : l'intitulé est mis en gras automatiquement.
+ *           Si `sections` est présent, il remplace lead/blocks/gallery sur la page.
  */
 
 /** @type {Project[]} */
 export const projects = [
     {
         slug: 'r-toiture',
-        title: "R'Toiture, du cercle au blason",
+        title: "R'Toiture",
+        kind: 'Identité visuelle complète',
         client: "R'Toiture",
-        categories: ['Logo', 'Print'],
+        categories: ['Identité visuelle'],
+        filter: 'identite',
         year: '2025',
-        cover: { src: '/portfolio/CARTE VISTE R TOITURE AYMEN.jpg', alt: "Cartes de visite R'Toiture posées sur une pierre, recto photo et verso violet" },
-        gallery: [
-            { src: '/portfolio/IMG_9762.jpg', alt: "Première piste du logo R'Toiture, un cercle cuivré", caption: 'La piste initiale, un cercle cuivré' },
-            { src: '/portfolio/IMG_9989.jpg', alt: "Version finale du logo R'Toiture, un blason", caption: 'Le blason retenu' },
-            { src: '/portfolio/CARTE VISTE R TOITURE AYMEN.jpg', alt: "Cartes de visite R'Toiture recto verso", caption: 'La carte recto verso' }
+        card: {
+            image: { src: '/portfolio/projets/r-toiture/01-rtoiture-cartes-de-visite.jpg', alt: "Cartes de visite recto verso R'Toiture", width: 1800, height: 1200 },
+            subtitle: 'Couverture & zinguerie traditionnelle',
+            excerpt: 'Une identité forte et élégante pour un artisan passionné par le patrimoine.'
+        },
+        cover: { src: '/portfolio/projets/r-toiture/01-rtoiture-cartes-de-visite.jpg', alt: "Cartes de visite recto verso R'Toiture" },
+        sections: [
+            {
+                title: 'Le client',
+                paragraphs: ["R'Toiture est une entreprise artisanale de couverture et de zinguerie traditionnelle, spécialisée dans la rénovation de bâtiments anciens, parfois classés. Son fondateur, Robin Cordonnier, a choisi de quitter l'usine pour se former chez les Compagnons du Devoir et vivre d'un métier manuel qui a du sens. Il travaille des matériaux nobles comme le zinc, le plomb et le cuivre."],
+                images: [{ src: '/portfolio/projets/r-toiture/01-rtoiture-cartes-de-visite.jpg', alt: "Cartes de visite recto verso R'Toiture", caption: 'Cartes de visite recto verso', width: 1800, height: 1200 }]
+            },
+            {
+                title: 'Sa demande',
+                paragraphs: ["Créer une identité visuelle qui traduise ses valeurs : l'authenticité, le savoir-faire, la fiabilité et le respect du patrimoine. Une image à la fois professionnelle, moderne et immédiatement reconnaissable, sur son camion comme sur ses devis."]
+            },
+            {
+                title: 'Mes choix créatifs',
+                bullets: [
+                    "Le logo : un emblème en forme de blason, robuste et élégant, qui évoque l'héritage du métier. La lettre R, initiale du fondateur, y est mise en avant comme une marque gravée dans la matière.",
+                    "Le logo secondaire : le toit prend un dégradé cuivré, en clin d'œil aux matériaux nobles qu'il travaille chaque jour.",
+                    "Les couleurs : un violet « tradition », original et sobre, qui le démarque de ses concurrents tout en restant sérieux ; un cuivre profond, chaleureux et artisanal ; du noir et du blanc pour la lisibilité.",
+                    "Les typographies : Averia Serif pour les titres, avec son côté légèrement dessiné à la main qui rappelle l'artisanat ; Montserrat pour les sous-titres ; Lato pour les textes, pour un confort de lecture sur tous les supports."
+                ],
+                images: [
+                    { src: '/portfolio/projets/r-toiture/02-rtoiture-logo-principal.jpg', alt: "Logo principal R'Toiture : un blason avec la lettre R", caption: 'Le logo principal : le blason avec la lettre R', width: 1600, height: 1200 },
+                    { src: '/portfolio/projets/r-toiture/03-rtoiture-logo-secondaire.jpg', alt: "Logo secondaire R'Toiture : le toit en dégradé cuivré", caption: 'Le logo secondaire : le toit cuivré', width: 1600, height: 1200 }
+                ]
+            },
+            {
+                title: "Ce que j'ai livré",
+                paragraphs: ['Logo principal, logo secondaire, déclinaisons du logo pour les réseaux sociaux, charte graphique complète de 16 pages, cartes de visite recto verso avec QR code et marquage pour le camion.'],
+                images: [{ src: '/portfolio/projets/r-toiture/04-rtoiture-declinaisons-reseaux-sociaux.jpg', alt: "Déclinaisons du logo R'Toiture pour les réseaux sociaux", caption: 'Les déclinaisons du logo pour les réseaux sociaux', width: 1800, height: 960 }]
+            },
+            {
+                title: 'Sur la route',
+                paragraphs: ['Le marquage du camion reprend tous les codes de l\'identité : le blason, le violet et le cuivre, les services et le numéro bien lisibles. Partout où il passe, le véhicule devient une vraie carte de visite grand format.'],
+                images: [{ src: '/portfolio/projets/r-toiture/05-rtoiture-marquage-vehicule.jpg', alt: "Quatre photos du camion marqué aux couleurs de R'Toiture", caption: "Le camion marqué aux couleurs de R'Toiture", width: 1800, height: 633 }]
+            },
+            {
+                title: 'Le résultat',
+                paragraphs: ["Une identité cohérente, à la fois impactante et intemporelle, qui accompagne l'entreprise sur tous ses supports et reflète la personnalité de son fondateur : un artisan exigeant, attaché à la tradition et au travail bien fait."]
+            }
         ],
-        lead: "Robin est couvreur zingueur. Il voulait un logo qui inspire confiance au premier regard, parce que dans son métier on grimpe sur le toit des gens.",
-        blocks: [
-            "La première piste posait le toit dans un cercle cuivré, simple et net. En discutant, on a compris qu'il fallait aller plus loin : le blason s'est imposé, parce qu'il raconte la protection. Le liseré cuivre est resté, en clin d'œil au zinc travaillé à la main.",
-            "L'identité s'est ensuite déclinée en carte de visite : un recto clair avec les prestations, un verso violet profond qui reste en tête, et un QR code qui mène directement au site."
+        metaTitle: "R'Toiture, identité visuelle d'un couvreur zingueur | Graphykha",
+        metaDescription: "Identité visuelle complète de R'Toiture, couvreur zingueur : blason, logo cuivré, charte graphique, cartes de visite et marquage du camion. Projet réalisé par Graphykha, graphiste freelance."
+    },
+    {
+        slug: '2i-gestion',
+        title: '2i Gestion',
+        kind: "Refonte d'identité visuelle",
+        client: '2i Gestion',
+        categories: ['Identité visuelle'],
+        filter: 'identite',
+        year: '2025',
+        card: {
+            image: { src: '/portfolio/projets/2i-gestion/01-2igestion-cartes-de-visite.jpg', alt: 'Cartes de visite recto verso 2i Gestion, noir et jaune', width: 1800, height: 1200 },
+            subtitle: "Domiciliation, création d'entreprise, finance et paie",
+            excerpt: 'Une refonte pleine de peps pour un métier sérieux.'
+        },
+        cover: { src: '/portfolio/projets/2i-gestion/01-2igestion-cartes-de-visite.jpg', alt: 'Cartes de visite recto verso 2i Gestion' },
+        sections: [
+            {
+                title: 'Le client',
+                paragraphs: ["2i Gestion est une entreprise nîmoise qui accompagne les entrepreneurs dans leur quotidien administratif : domiciliation, création d'entreprise, finance et paie. Un métier de confiance, où l'on confie ses papiers, ses chiffres et ses projets."],
+                images: [{ src: '/portfolio/projets/2i-gestion/01-2igestion-cartes-de-visite.jpg', alt: 'Cartes de visite recto verso 2i Gestion, noir et jaune', caption: 'Les cartes de visite recto verso', width: 1800, height: 1200 }]
+            },
+            {
+                title: 'Sa demande',
+                paragraphs: ["La gérante avait déjà un logo, mais il ne lui ressemblait plus. Elle souhaitait une refonte avec plus de peps, qui transmette clairement ses messages : le sérieux, la rigueur et la proximité, sans tomber dans l'image froide qu'on associe souvent à la gestion."],
+                images: [{ src: '/portfolio/projets/2i-gestion/02-2igestion-logo-avant-apres.jpg', alt: 'Logo 2i Gestion avant et après la refonte', caption: 'Le logo avant / après la refonte', width: 1800, height: 1100 }]
+            },
+            {
+                title: 'Mes choix créatifs',
+                bullets: [
+                    "Le contraste noir et jaune : le noir apporte le sérieux et l'élégance, le jaune vif apporte l'énergie et rend la marque immédiatement repérable. J'ai gardé ces deux couleurs de l'ancien logo, mais en les utilisant de façon plus nette et plus affirmée.",
+                    "La plume : symbole de l'écrit, de la signature et des documents officiels, elle est intégrée au cœur du mot GESTION. Le « i » devient la plume qui trace la lettre, comme un geste de signature.",
+                    "Le « 2i » : mis en avant au-dessus du nom, dans une typographie à empattements, pour donner à la marque une vraie signature visuelle, facile à reconnaître même en petit.",
+                    "La typographie : l'ancienne écriture manuscrite a laissé place à une typographie élégante et structurée, plus professionnelle, qui inspire confiance.",
+                    "Les services sont écrits sous le logo, pour que l'on comprenne en un coup d'œil ce que fait l'entreprise."
+                ],
+                images: [{ src: '/portfolio/projets/2i-gestion/03-2igestion-declinaisons-logo.jpg', alt: 'Déclinaisons du logo 2i Gestion : rond, carré, fond clair, bandeau', caption: 'Les déclinaisons du logo (rond, carré, fond clair, bandeau)', width: 1800, height: 1300 }]
+            },
+            {
+                title: "Ce que j'ai livré",
+                paragraphs: ["Le logo et ses déclinaisons (version ronde, version carrée, version sur fond clair, bandeau), les visuels pour les réseaux sociaux, des cartes de visite recto verso avec QR code, une affiche pour la porte du bureau et une affichette « Je suis en rendez-vous extérieur », pour que les clients sachent toujours comment la joindre."],
+                images: [{ src: '/portfolio/projets/2i-gestion/04-2igestion-affiches.jpg', alt: "Affiche de porte et affichette « en rendez-vous » 2i Gestion", caption: "L'affiche de porte et l'affichette « en rendez-vous »", width: 1800, height: 1000 }]
+            },
+            {
+                title: 'Mise en situation',
+                paragraphs: ["Pour aider la cliente à se projeter, j'ai aussi présenté le logo sur un véhicule. Il s'agit d'une maquette (mockup), pas d'un marquage réalisé."],
+                images: [{ src: '/portfolio/projets/2i-gestion/05-2igestion-vehicule-maquette.jpg', alt: 'Maquette (mockup) du logo 2i Gestion sur un véhicule, mise en situation non réalisée', caption: 'Mockup – mise en situation du logo sur un véhicule', width: 1800, height: 900 }]
+            },
+            {
+                title: 'Le résultat',
+                paragraphs: ["Une identité plus dynamique et plus lisible, qui garde le sérieux attendu dans ce métier tout en apportant de la chaleur. Du logo à l'affiche de porte, chaque support parle le même langage."]
+            }
         ],
-        metaTitle: "R'Toiture, logo et carte de visite | Graphykha",
-        metaDescription: "Création du blason R'Toiture et de sa carte de visite : un logo qui inspire confiance pour un couvreur zingueur, décliné en print. Projet réalisé par Graphykha, graphiste freelance."
+        metaTitle: '2i Gestion, refonte de l\'identité visuelle | Graphykha',
+        metaDescription: "Refonte de l'identité visuelle de 2i Gestion à Nîmes : contraste noir et jaune, plume signature, cartes de visite, affiches et déclinaisons du logo. Projet réalisé par Graphykha, graphiste freelance."
     },
     {
         slug: 'elite-sport-club',
@@ -61,25 +162,6 @@ export const projects = [
         ],
         metaTitle: 'Élite Sport Club, identité visuelle complète | Graphykha',
         metaDescription: "Identité visuelle du club Élite Sport Club : logo, enseigne de façade et déclinaisons sur les objets du quotidien. Projet réalisé par Graphykha, graphiste freelance."
-    },
-    {
-        slug: '2i-gestion',
-        title: '2i Gestion, une plume et un jaune signature',
-        client: '2i Gestion',
-        categories: ['Identité visuelle', 'Print'],
-        year: '2025',
-        cover: { src: '/portfolio/2i-gestion-identite-visuelle.jpeg', alt: 'Logo 2i Gestion, lettrage blanc et jaune avec une plume dorée' },
-        gallery: [
-            { src: '/portfolio/2i-gestion-identite-visuelle.jpeg', alt: 'Logo 2i Gestion sur fond noir', caption: 'Le logo et sa plume' },
-            { src: '/portfolio/2i-gestion-carte-visite.jpeg', alt: 'Carte de visite 2i Gestion noire et jaune', caption: 'La carte de visite assortie' }
-        ],
-        lead: "Un cabinet de gestion voulait une image sérieuse sans être austère. La réponse tient en deux choix : un jaune franc et une plume.",
-        blocks: [
-            "La plume évoque l'écriture comptable et la précision du geste. Elle traverse le lettrage et donne du mouvement à un univers réputé statique. Le fond noir pose le sérieux, le jaune apporte la lumière.",
-            "La carte de visite reprend ce contraste : sobre au premier regard, immédiatement reconnaissable dans une pile de cartes."
-        ],
-        metaTitle: '2i Gestion, identité visuelle et carte | Graphykha',
-        metaDescription: "Identité visuelle du cabinet 2i Gestion : un jaune signature, une plume dorée et une carte de visite au contraste soigné. Projet réalisé par Graphykha, graphiste freelance."
     },
     {
         slug: 'noisette-brunch-cafe',

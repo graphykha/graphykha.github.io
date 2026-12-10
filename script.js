@@ -220,6 +220,15 @@ function initPortfolioFilters() {
         btn.addEventListener('click', () => {
             buttons.forEach(b => b.classList.toggle('is-active', b === btn));
             const filter = btn.dataset.filter;
+
+            // Cartes d'études de cas : même filtre, simple masquage
+            document.querySelectorAll('.project-card').forEach(card => {
+                const show = filter === 'all' || (card.dataset.cat || '').split(' ').includes(filter);
+                card.classList.toggle('is-hidden', !show);
+            });
+            const pc = document.getElementById('project-cards');
+            if (pc) pc.classList.toggle('is-empty', !pc.querySelector('.project-card:not(.is-hidden)'));
+
             const cards = [...grid.querySelectorAll('.work-card')];
 
             // Position de chaque carte avant le changement

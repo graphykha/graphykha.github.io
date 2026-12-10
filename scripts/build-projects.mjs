@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://graphykha.fr';
-const CSS_VERSION = 'v=9';
+const CSS_VERSION = 'v=11';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -36,15 +36,100 @@ function jsonLd(p) {
     }, null, 2);
 }
 
+// « Intitulé : texte » -> intitulé en gras (puces des choix créatifs)
+function bullet(text) {
+    const m = text.match(/^([^:]{2,40}) : (.+)$/s);
+    return m ? `<strong>${esc(m[1])}</strong> : ${esc(m[2])}` : esc(text);
+}
+
+function figure(img) {
+    // width/height réels : pas de saut de mise en page, et jamais affichée
+    // plus grande que sa taille native (max-width: 100% + width: auto en CSS)
+    return `
+                        <figure class="pp-figure">
+                            <img src="${encodeURI(img.src)}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}" style="max-width: min(100%, ${img.width}px)" loading="lazy" decoding="async">
+                            ${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ''}
+                        </figure>`;
+}
+
+function sectionsHtml(p) {
+    return p.sections.map((s, i) => {
+        const id = s.title.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const paras = (s.paragraphs || []).map(t => `                        <p>${esc(t)}</p>`).join('\n');
+        const list = s.bullets ? `                        <ul class="pp-list">\n${s.bullets.map(b => `                            <li>${bullet(b)}</li>`).join('\n')}\n                        </ul>` : '';
+        const imgs = (s.images || []).map(figure).join('');
+        return `
+                    <section class="pp-section" id="${id}" aria-labelledby="${id}-t">
+                        <p class="pp-section-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
+                        <h2 class="pp-section-title" id="${id}-t">${esc(s.title)}</h2>
+                        <div class="pp-section-text">
+${paras}
+${list}
+                        </div>${imgs}
+                    </section>`;
+    }).join('\n');
+}
+
+/** Carte cliquable du portfolio (home), générée depuis `card` */
+export function cardHtml(p) {
+    const c = p.card;
+    return `                    <article class="project-card" data-cat="${esc(p.filter || '')}">
+                        <a class="project-card-link" href="/projets/${p.slug}/" aria-label="Découvrir le projet ${esc(p.title)}">
+                            <div class="project-card-media">
+                                <img src="${encodeURI(c.image.src)}" alt="${esc(c.image.alt)}" width="${c.image.width}" height="${c.image.height}" loading="lazy" decoding="async">
+                            </div>
+                            <div class="project-card-body">
+                                <p class="project-card-cat">${esc(p.categories.join(' · '))}</p>
+                                <h3 class="project-card-title">${esc(p.title)}</h3>
+                                <p class="project-card-sub">${esc(c.subtitle)}</p>
+                                <p class="project-card-excerpt">${esc(c.excerpt)}</p>
+                                <span class="project-card-btn">Découvrir le projet
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
+                            </div>
+                        </a>
+                    </article>`;
+}
+
 function page(p) {
     const cats = p.categories.join(' · ');
-    const galleryHtml = p.gallery.map(g => `
+    const isCase = Array.isArray(p.sections);
+    const galleryHtml = isCase ? '' : p.gallery.map(g => `
                 <figure class="pp-media" data-reveal>
                     <img src="${encodeURI(g.src)}" alt="${esc(g.alt)}" loading="lazy">
                     ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}
                 </figure>`).join('\n');
 
-    const blocksHtml = p.blocks.map(b => `                    <p>${esc(b)}</p>`).join('\n');
+    const blocksHtml = isCase ? '' : p.blocks.map(b => `                    <p>${esc(b)}</p>`).join('\n');
+
+    const head = isCase
+        ? `                <header class="pp-head">
+                    <p class="eyebrow">${esc(p.kind || cats)} · ${esc(p.year)}</p>
+                    <h1 class="section-title pp-title">${esc(p.title)}</h1>
+                    <p class="pp-client">${esc(p.card ? p.card.subtitle : p.client)}</p>
+                </header>`
+        : `                <header class="pp-head">
+                    <p class="eyebrow">${esc(cats)} · ${esc(p.year)}</p>
+                    <h1 class="section-title pp-title">${esc(p.title)}</h1>
+                    <p class="pp-client">Client : ${esc(p.client)}</p>
+                </header>`;
+
+    const body = isCase
+        ? `                <div class="pp-sections">
+${sectionsHtml(p)}
+                </div>`
+        : `                <figure class="pp-cover">
+                    <img src="${encodeURI(p.cover.src)}" alt="${esc(p.cover.alt)}">
+                </figure>
+
+                <div class="pp-body">
+                    <p class="about-lead pp-lead">${esc(p.lead)}</p>
+${blocksHtml}
+                </div>
+
+                <div class="pp-gallery">
+${galleryHtml}
+                </div>`;
 
     return `<!DOCTYPE html>
 <html lang="fr">
@@ -95,24 +180,9 @@ ${jsonLd(p)}
     <main>
         <article class="pp">
             <div class="container">
-                <header class="pp-head">
-                    <p class="eyebrow">${esc(cats)} · ${esc(p.year)}</p>
-                    <h1 class="section-title pp-title">${esc(p.title)}</h1>
-                    <p class="pp-client">Client : ${esc(p.client)}</p>
-                </header>
+${head}
 
-                <figure class="pp-cover">
-                    <img src="${encodeURI(p.cover.src)}" alt="${esc(p.cover.alt)}">
-                </figure>
-
-                <div class="pp-body">
-                    <p class="about-lead pp-lead">${esc(p.lead)}</p>
-${blocksHtml}
-                </div>
-
-                <div class="pp-gallery">
-${galleryHtml}
-                </div>
+${body}
 
                 <aside class="pp-cta" aria-label="Contact">
                     <h2 class="case-title">Un projet du même genre en tête&nbsp;?</h2>
@@ -153,3 +223,18 @@ for (const p of projects) {
     console.log(`✓ projets/${p.slug}/index.html`);
 }
 console.log(`${projects.length} pages générées.`);
+
+// Cartes du portfolio : injectées dans index.html entre deux repères
+import { readFile } from 'node:fs/promises';
+const indexPath = join(root, 'index.html');
+const START = '<!-- PROJECT-CARDS:START (généré par npm run build:projets, ne pas éditer à la main) -->';
+const END = '<!-- PROJECT-CARDS:END -->';
+const html = await readFile(indexPath, 'utf8');
+const s = html.indexOf(START), e = html.indexOf(END);
+if (s === -1 || e === -1) {
+    console.warn('Repères PROJECT-CARDS absents de index.html : cartes non générées.');
+} else {
+    const cards = projects.filter(p => p.card).map(cardHtml).join('\n');
+    await writeFile(indexPath, html.slice(0, s + START.length) + '\n' + cards + '\n                    ' + html.slice(e), 'utf8');
+    console.log(`${projects.filter(p => p.card).length} cartes injectées dans index.html.`);
+}

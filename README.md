@@ -188,4 +188,4 @@ Design et contenus protégés par le droit d'auteur.
 *Site créé en respectant les meilleures pratiques web modernes et l'identité visuelle unique de la marque.* 
 ## Ajouter un projet au portfolio
 
-Ajouter une entrée dans `content/projects.mjs` puis lancer `npm run build:projets` : la page `/projets/<slug>/` est générée automatiquement (pensez à l'ajouter au `sitemap.xml`).
+Ajouter une entrée au format « étude de cas » (`card` + `sections`, modèle : R'Toiture ou 2i Gestion) dans `content/projects.mjs`, copier les images dans `portfolio/projets/<slug>/`, puis lancer `npm run build:projets` : la page `/projets/<slug>/` et sa carte « Découvrir le projet » sur la home sont générées automatiquement (pensez à l'ajouter au `sitemap.xml`).
