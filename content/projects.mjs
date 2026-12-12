@@ -142,6 +142,110 @@ export const projects = [
         metaDescription: "Refonte de l'identité visuelle de 2i Gestion à Nîmes : contraste noir et jaune, plume signature, cartes de visite, affiches et déclinaisons du logo. Projet réalisé par Graphykha, graphiste freelance."
     },
     {
+        slug: 'classy-caftan',
+        title: 'Classy Caftan',
+        kind: 'Identité visuelle',
+        client: 'Classy Caftan',
+        categories: ['Identité visuelle'],
+        filter: 'identite',
+        year: '2025',
+        card: {
+            image: { src: '/portfolio/projets/classy-caftan/01-classycaftan-mockup-cartes.jpg', alt: 'Cartes de visite Classy Caftan taupe et or posées sur une pierre', width: 1800, height: 1200 },
+            subtitle: "Location de caftans et d'accessoires",
+            excerpt: "Une identité douce et raffinée, comme un fil d'or sur une tenue de soirée."
+        },
+        cover: { src: '/portfolio/projets/classy-caftan/01-classycaftan-mockup-cartes.jpg', alt: 'Cartes de visite Classy Caftan' },
+        sections: [
+            {
+                title: 'Le client',
+                paragraphs: ["Classy Caftan propose à la location des caftans et des accessoires pour sublimer les soirées et les grandes occasions : mariages, fiançailles, fêtes de famille. Sa fondatrice met en avant des tenues traditionnelles élégantes, choisies avec soin."],
+                images: [{ src: '/portfolio/projets/classy-caftan/01-classycaftan-mockup-cartes.jpg', alt: 'Cartes de visite Classy Caftan taupe et or posées sur une pierre', caption: 'Les cartes de visite en situation', width: 1800, height: 1200 }]
+            },
+            {
+                title: 'Sa demande',
+                paragraphs: ["Créer une identité à la hauteur de ses tenues : élégante, féminine et haut de gamme, qui donne envie de lui confier une soirée importante. Une image cohérente sur tous les supports, du premier contact jusqu'à la remise de la robe."]
+            },
+            {
+                title: 'Mes choix créatifs',
+                bullets: [
+                    "Le monogramme CC : deux C imbriqués, simple et chic, qui fonctionne aussi bien en grand que sur un petit rond de réseau social.",
+                    "La silhouette de caftan dessinée au trait doré : elle évoque la finesse des broderies et le fil d'or des tenues traditionnelles.",
+                    "Les couleurs : un taupe doux (#aea196) pour l'élégance et la sobriété, un brun profond (#5f564b) pour la lisibilité, et un dégradé doré pour la touche de luxe.",
+                    "Les typographies : une écriture manuscrite pour la signature « L'élégance à chaque occasion », et des typographies classiques et lisibles pour les informations."
+                ],
+                images: [{ src: '/portfolio/projets/classy-caftan/02-classycaftan-cartes-de-visite-recto-verso.jpg', alt: 'Recto et verso des cartes de visite Classy Caftan', caption: 'Le recto et le verso des cartes de visite', width: 1800, height: 704 }]
+            },
+            {
+                title: "Ce que j'ai livré",
+                paragraphs: ["Le logo et son monogramme, des cartes de visite recto verso avec QR code en deux versions, avec et sans la silhouette de caftan. Les deux lui ont plu, elle a choisi de garder les deux. J'ai aussi livré une mini charte graphique (couleurs et typographies), et toute une gamme de supports : en-tête de documents, visuels pour les réseaux sociaux, étiquettes à accrocher sur les robes et carte de fidélité."],
+                images: [
+                    { src: '/portfolio/projets/classy-caftan/03-classycaftan-supports.jpg', alt: 'Supports Classy Caftan : en-tête, visuels réseaux sociaux, carte de fidélité, étiquette', caption: 'Les supports déclinés (en-tête, réseaux sociaux, carte de fidélité, étiquette)', width: 1800, height: 1107 },
+                    { src: '/portfolio/projets/classy-caftan/04-classycaftan-couleurs-typographies.jpg', alt: 'Couleurs et typographies de la marque Classy Caftan', caption: 'Les couleurs et les typographies de la marque', width: 1800, height: 650 },
+                    { src: '/portfolio/projets/classy-caftan/05-classycaftan-mockup-sans-caftan.jpg', alt: 'Cartes de visite Classy Caftan version sans caftan, recto et verso sur un porte-cartes en bois', caption: 'La version sans caftan, recto et verso sur un porte-cartes en bois', width: 1349, height: 1630 }
+                ]
+            },
+            {
+                title: 'Le résultat',
+                paragraphs: ["Une marque douce et raffinée, reconnaissable au premier regard. De la carte de visite à l'étiquette accrochée à la robe, chaque détail prolonge l'expérience et rappelle l'élégance des tenues proposées."]
+            }
+        ],
+        metaTitle: 'Classy Caftan, identité visuelle raffinée | Graphykha',
+        metaDescription: "Identité visuelle de Classy Caftan, location de caftans : monogramme CC, silhouette au trait doré, cartes de visite, étiquettes et supports. Projet réalisé par Graphykha, graphiste freelance."
+    },
+    {
+        slug: 'noisette-brunch-cafe',
+        title: 'Noisette',
+        kind: 'Identité visuelle',
+        client: 'Noisette, brunch et café',
+        categories: ['Identité visuelle'],
+        filter: 'identite',
+        year: '2025',
+        card: {
+            image: { src: '/portfolio/projets/noisette/01-noisette-carte-de-fidelite.jpg', alt: 'Carte de fidélité Noisette, mise en situation', width: 1800, height: 1200 },
+            subtitle: 'Brunch & café',
+            excerpt: "Une identité gourmande et chaleureuse, du logo jusqu'au menu."
+        },
+        cover: { src: '/portfolio/projets/noisette/01-noisette-carte-de-fidelite.jpg', alt: 'Carte de fidélité Noisette' },
+        sections: [
+            {
+                title: 'Le client',
+                paragraphs: ['Noisette est un restaurant de brunch et café à Nîmes. On y trouve une cuisine faite maison, aux saveurs traditionnelles : formules brunch, msemen, plats du jour et douceurs.'],
+                images: [{ src: '/portfolio/projets/noisette/01-noisette-carte-de-fidelite.jpg', alt: 'Carte de fidélité Noisette présentée en mise en situation (mockup)', caption: 'Mise en situation', width: 1800, height: 1200 }]
+            },
+            {
+                title: 'Sa demande',
+                paragraphs: ["Créer une identité chaleureuse et gourmande, à l'image d'un lieu où l'on prend le temps de savourer. Une marque facile à reconnaître, qui fonctionne aussi bien sur un menu que sur un gobelet ou un sac à emporter."]
+            },
+            {
+                title: 'Mes choix créatifs',
+                bullets: [
+                    "La noisette comme symbole : elle reprend le nom du restaurant et apporte une touche gourmande. Dans le logo horizontal, elle remplace le O de NOISETTE.",
+                    "Le logo principal : un N élégant entouré de quatre noisettes, dans une couronne signée « Brunch et café » à la façon d'une écriture manuscrite.",
+                    "Les couleurs : un taupe doux comme couleur principale, une crème lumineuse, et des bruns noisette et chocolat qui rappellent le café et les gourmandises.",
+                    "Un motif de N et de noisettes, pour habiller les emballages et les supports.",
+                    "Des typographies à empattements au charme un peu rétro, associées à une écriture manuscrite pour la chaleur."
+                ],
+                images: [{ src: '/portfolio/projets/noisette/02-noisette-identite-visuelle.jpg', alt: 'Logo principal, logo horizontal, motif et couleurs de Noisette', caption: 'Le logo principal, le logo horizontal, le motif et les couleurs', width: 1800, height: 1200 }]
+            },
+            {
+                title: "Ce que j'ai livré",
+                paragraphs: ['Le logo principal, le logo horizontal, le motif, la palette de couleurs, le menu, l\'affiche des horaires pour la vitrine, les étiquettes de prix, la carte de fidélité et des visuels pour les réseaux sociaux.'],
+                images: [{ src: '/portfolio/projets/noisette/03-noisette-menu-affiche-etiquettes.jpg', alt: 'Menu, affiche des horaires et étiquettes de prix Noisette', caption: "Le menu, l'affiche des horaires et les étiquettes de prix", width: 1800, height: 925 }]
+            },
+            {
+                title: 'Mises en situation',
+                paragraphs: ["Pour aider la cliente à se projeter, j'ai présenté l'identité sur les supports du quotidien d'un restaurant : casquette, tablier, gobelet, sacs et boîte à emporter. Il s'agit de mises en situation (mockups)."],
+                images: [{ src: '/portfolio/projets/noisette/04-noisette-mises-en-situation.jpg', alt: "Mises en situation (mockups) de l'identité Noisette : casquette, tablier, gobelet, sacs, boîte à emporter", caption: 'Mise en situation', width: 1800, height: 1210 }]
+            },
+            {
+                title: 'Le résultat',
+                paragraphs: ["La cliente a validé l'identité avec beaucoup d'enthousiasme. Noisette dispose d'une marque cohérente, gourmande et chaleureuse, pensée pour vivre sur tous les supports du restaurant."]
+            }
+        ],
+        metaTitle: 'Noisette, identité visuelle de brunch & café | Graphykha',
+        metaDescription: "Identité visuelle de Noisette, brunch et café à Nîmes : logo aux noisettes, motif, menu, affiche, étiquettes et carte de fidélité. Projet réalisé par Graphykha, graphiste freelance."
+    },
+    {
         slug: 'elite-sport-club',
         title: 'Élite Sport Club, une marque qui vit partout',
         client: 'Élite Sport Club',
@@ -162,42 +266,6 @@ export const projects = [
         ],
         metaTitle: 'Élite Sport Club, identité visuelle complète | Graphykha',
         metaDescription: "Identité visuelle du club Élite Sport Club : logo, enseigne de façade et déclinaisons sur les objets du quotidien. Projet réalisé par Graphykha, graphiste freelance."
-    },
-    {
-        slug: 'noisette-brunch-cafe',
-        title: 'Noisette, un monogramme gourmand',
-        client: 'Noisette, brunch et café',
-        categories: ['Logo'],
-        year: '2025',
-        cover: { src: '/portfolio/Brunch-noisette-logo.jpeg', alt: 'Logo du café Brunch et café Noisette, monogramme N entouré de noisettes' },
-        gallery: [
-            { src: '/portfolio/Brunch-noisette-logo.jpeg', alt: 'Logo Noisette, monogramme N et noisettes dessinées', caption: 'Le monogramme et ses noisettes au trait' }
-        ],
-        lead: "Pour ce café brunch, tout devait donner faim : le nom, les couleurs, et jusqu'aux noisettes dessinées au trait qui entourent le monogramme.",
-        blocks: [
-            "La palette chocolat au lait et crème installe une ambiance chaleureuse. Le N serif, encadré de quatre noisettes dessinées à la main, fonctionne aussi bien sur la devanture que sur un gobelet ou un menu.",
-            "Un logo de restauration doit se lire en une seconde et donner envie d'entrer. Celui-ci fait les deux."
-        ],
-        metaTitle: 'Noisette, logo de café brunch | Graphykha',
-        metaDescription: "Création du logo Noisette, brunch et café : un monogramme gourmand entouré de noisettes dessinées au trait, dans une palette chocolat au lait. Par Graphykha, graphiste freelance."
-    },
-    {
-        slug: 'classy-caftan',
-        title: 'Classy Caftan, le papier comme matière',
-        client: 'Classy Caftan',
-        categories: ['Print'],
-        year: '2025',
-        cover: { src: '/portfolio/Classy-caftan-carte-viste.jpeg', alt: 'Cartes de visite Classy Caftan beige et or sur fond de pierre' },
-        gallery: [
-            { src: '/portfolio/Classy-caftan-carte-viste.jpeg', alt: 'Cartes de visite Classy Caftan avec dorures', caption: 'Papier taupe, dorures et lettrage couture' }
-        ],
-        lead: "Pour cette maison de location de caftans, tout devait évoquer le tissu : un papier taupe légèrement grainé, un caftan dessiné au fil d'or, un lettrage inspiré des maisons de couture.",
-        blocks: [
-            "Le print, c'est le seul support que vos clients gardent en main. Le grammage, la texture et la dorure font autant le message que le texte imprimé dessus.",
-            "Le caftan dessiné au trait d'or file la métaphore du vêtement d'exception, et le QR code discret mène à la collection en ligne."
-        ],
-        metaTitle: 'Classy Caftan, cartes de visite dorées | Graphykha',
-        metaDescription: "Cartes de visite Classy Caftan : papier taupe grainé, dorures fines et caftan dessiné au fil d'or pour une maison de location. Projet réalisé par Graphykha, graphiste freelance."
     },
     {
         slug: 'nezha-lissage',
