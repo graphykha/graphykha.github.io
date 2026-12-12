@@ -11,8 +11,26 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// ---------- Images WebP (générées automatiquement si cwebp est installé) ----------
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+/** Renvoie la version .webp d'une image locale (la crée au besoin). width = version réduite. */
+function webp(src, width) {
+    if (!/\.(jpe?g|png)$/i.test(src)) return src;
+    const out = src.replace(/\.(jpe?g|png)$/i, width ? `-${width}.webp` : '.webp');
+    const absIn = join(root, decodeURI(src)), absOut = join(root, decodeURI(out));
+    if (!existsSync(absOut)) {
+        try {
+            const args = ['-quiet', '-q', '80', '-m', '6'];
+            if (width) args.push('-resize', String(width), '0');
+            execFileSync('cwebp', [...args, absIn, '-o', absOut]);
+        } catch { return src; } // pas de cwebp : on garde l'original
+    }
+    return out;
+}
 const SITE = 'https://graphykha.fr';
-const CSS_VERSION = 'v=12';
+const CSS_VERSION = 'v=13';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -47,7 +65,7 @@ function figure(img) {
     // plus grande que sa taille native (max-width: 100% + width: auto en CSS)
     return `
                         <figure class="pp-figure">
-                            <img src="${encodeURI(img.src)}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}" style="max-width: min(100%, ${img.width}px)" loading="lazy" decoding="async">
+                            <img src="${encodeURI(webp(img.src))}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}" style="max-width: min(100%, ${img.width}px)" loading="lazy" decoding="async">
                             ${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ''}
                         </figure>`;
 }
@@ -76,7 +94,7 @@ export function cardHtml(p) {
     return `                    <article class="project-card" data-cat="${esc(p.filter || '')}">
                         <a class="project-card-link" href="/projets/${p.slug}/" aria-label="Découvrir le projet ${esc(p.title)}">
                             <div class="project-card-media">
-                                <img src="${encodeURI(c.image.src)}" alt="${esc(c.image.alt)}" width="${c.image.width}" height="${c.image.height}" loading="lazy" decoding="async">
+                                <img src="${encodeURI(webp(c.image.src, 900))}" srcset="${encodeURI(webp(c.image.src, 900))} 900w, ${encodeURI(webp(c.image.src))} ${c.image.width}w" sizes="(max-width: 700px) 100vw, 480px" alt="${esc(c.image.alt)}" width="${c.image.width}" height="${c.image.height}" loading="lazy" decoding="async">
                             </div>
                             <div class="project-card-body">
                                 <p class="project-card-cat">${esc(p.categories.join(' · '))}</p>
@@ -96,7 +114,7 @@ function page(p) {
     const isCase = Array.isArray(p.sections);
     const galleryHtml = isCase ? '' : p.gallery.map(g => `
                 <figure class="pp-media" data-reveal>
-                    <img src="${encodeURI(g.src)}" alt="${esc(g.alt)}" loading="lazy">
+                    <img src="${encodeURI(webp(g.src))}" alt="${esc(g.alt)}" loading="lazy">
                     ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}
                 </figure>`).join('\n');
 
@@ -119,7 +137,7 @@ function page(p) {
 ${sectionsHtml(p)}
                 </div>`
         : `                <figure class="pp-cover">
-                    <img src="${encodeURI(p.cover.src)}" alt="${esc(p.cover.alt)}">
+                    <img src="${encodeURI(webp(p.cover.src))}" alt="${esc(p.cover.alt)}">
                 </figure>
 
                 <div class="pp-body">
@@ -139,8 +157,10 @@ ${galleryHtml}
     <title>${esc(p.metaTitle)}</title>
     <meta name="description" content="${esc(p.metaDescription)}">
     <link rel="canonical" href="${SITE}/projets/${p.slug}/">
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="icon" type="image/svg+xml" href="/logo-gk.svg">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/image/gk-icon-32.png">
+    <link rel="apple-touch-icon" href="/image/gk-icon-180.png">
+    <link rel="manifest" href="/site.webmanifest">
     <meta property="og:type" content="article">
     <meta property="og:url" content="${SITE}/projets/${p.slug}/">
     <meta property="og:title" content="${esc(p.metaTitle)}">

@@ -1,0 +1,12 @@
+# GitHub Pages (Jekyll) : fichiers gardés dans le dépôt mais jamais publiés
+exclude:
+  - README.md
+  - RESEND_SETUP.md
+  - DEPLOIEMENT-VERCEL.md
+  - package.json
+  - package-lock.json
+  - vercel.json
+  - api
+  - content
+  - scripts
+  - .claude

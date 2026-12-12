@@ -189,3 +189,5 @@ Design et contenus protégés par le droit d'auteur.
 ## Ajouter un projet au portfolio
 
 Ajouter une entrée au format « étude de cas » (`card` + `sections`, modèle : R'Toiture ou 2i Gestion) dans `content/projects.mjs`, copier les images dans `portfolio/projets/<slug>/`, puis lancer `npm run build:projets` : la page `/projets/<slug>/` et sa carte « Découvrir le projet » sur la home sont générées automatiquement (pensez à l'ajouter au `sitemap.xml`).
+
+Les images (JPG/PNG) sont converties automatiquement en WebP par le build si `cwebp` est installé (`brew install webp`). Les fichiers internes (README, scripts, content, api…) sont exclus du site public via `_config.yml`.

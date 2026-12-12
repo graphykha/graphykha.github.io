@@ -159,7 +159,7 @@ export const projects = [
             {
                 title: 'Le client',
                 paragraphs: ["Classy Caftan propose à la location des caftans et des accessoires pour sublimer les soirées et les grandes occasions : mariages, fiançailles, fêtes de famille. Sa fondatrice met en avant des tenues traditionnelles élégantes, choisies avec soin."],
-                images: [{ src: '/portfolio/projets/classy-caftan/01-classycaftan-mockup-cartes.jpg', alt: 'Cartes de visite Classy Caftan taupe et or posées sur une pierre', caption: 'Les cartes de visite en situation', width: 1800, height: 1200 }]
+                images: [{ src: '/portfolio/projets/classy-caftan/01-classycaftan-mockup-cartes.jpg', alt: 'Cartes de visite Classy Caftan taupe et or posées sur une pierre, en mise en situation (mockup)', caption: 'Mise en situation', width: 1800, height: 1200 }]
             },
             {
                 title: 'Sa demande',
@@ -181,7 +181,7 @@ export const projects = [
                 images: [
                     { src: '/portfolio/projets/classy-caftan/03-classycaftan-supports.jpg', alt: 'Supports Classy Caftan : en-tête, visuels réseaux sociaux, carte de fidélité, étiquette', caption: 'Les supports déclinés (en-tête, réseaux sociaux, carte de fidélité, étiquette)', width: 1800, height: 1107 },
                     { src: '/portfolio/projets/classy-caftan/04-classycaftan-couleurs-typographies.jpg', alt: 'Couleurs et typographies de la marque Classy Caftan', caption: 'Les couleurs et les typographies de la marque', width: 1800, height: 650 },
-                    { src: '/portfolio/projets/classy-caftan/05-classycaftan-mockup-sans-caftan.jpg', alt: 'Cartes de visite Classy Caftan version sans caftan, recto et verso sur un porte-cartes en bois', caption: 'La version sans caftan, recto et verso sur un porte-cartes en bois', width: 1349, height: 1630 }
+                    { src: '/portfolio/projets/classy-caftan/05-classycaftan-mockup-sans-caftan.jpg', alt: 'Cartes de visite Classy Caftan version sans caftan, recto et verso sur un porte-cartes en bois, en mise en situation (mockup)', caption: 'Mise en situation', width: 1349, height: 1630 }
                 ]
             },
             {

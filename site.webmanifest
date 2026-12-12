@@ -1,27 +1,28 @@
 {
     "name": "Graphykha - Graphiste Freelance",
     "short_name": "Graphykha",
-    "description": "Graphiste freelance spécialisée dans la création de logos, identités visuelles et sites web",
+    "description": "Graphiste freelance à Nîmes : logos, identités visuelles, print et sites web",
     "icons": [
         {
-            "src": "favicon.ico",
-            "sizes": "16x16 32x32",
+            "src": "/favicon.ico",
+            "sizes": "16x16 32x32 48x48",
             "type": "image/x-icon"
         },
         {
-            "src": "image/logo-graphykha.png",
+            "src": "/image/gk-icon-192.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "logo-gk.svg",
-            "sizes": "any",
-            "type": "image/svg+xml"
+            "src": "/image/gk-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
         }
     ],
-    "theme_color": "#2c5530",
-    "background_color": "#ffffff",
+    "theme_color": "#586e5a",
+    "background_color": "#f7f4ee",
     "display": "standalone",
     "start_url": "/",
     "scope": "/"
-} 
+}
