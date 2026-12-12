@@ -59,6 +59,8 @@
       },
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "76 Route de Beaucaire",
+        "postalCode": "30000",
         "addressLocality": "Nîmes",
         "addressRegion": "Occitanie",
         "addressCountry": "FR"
@@ -92,12 +94,13 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="/style.css?v=14">
+    <link rel="stylesheet" href="/style.css?v=18">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body class="page-home">
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
     <!-- Grain papier (overlay fixe) -->
     <div class="grain" aria-hidden="true"></div>
 
@@ -134,7 +137,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="contenu" tabindex="-1">
         <!-- Hero Section -->
         <section id="hero" class="hero">
             <div class="hero-container">
@@ -181,16 +184,19 @@
                         <p class="service-index">01</p>
                         <h3 class="service-title">Création d'identité visuelle complète</h3>
                         <p class="service-description">Développement d'une identité cohérente incluant logo, palette de couleurs, typographie et guidelines pour une reconnaissance immédiate.</p>
+                        <a href="/portfolio/?filtre=identite" class="service-link">Voir des exemples<span aria-hidden="true"> →</span></a>
                     </article>
                     <article class="service-card" data-reveal>
                         <p class="service-index">02</p>
                         <h3 class="service-title">Conception de logo sur-mesure</h3>
                         <p class="service-description">Création de logos uniques et mémorables qui incarnent parfaitement l'essence de votre marque et se démarquent de la concurrence.</p>
+                        <a href="/portfolio/?filtre=logo" class="service-link">Voir des exemples<span aria-hidden="true"> →</span></a>
                     </article>
                     <article class="service-card" data-reveal>
                         <p class="service-index">03</p>
                         <h3 class="service-title">Cartes de visite et supports de communication</h3>
                         <p class="service-description">Design de supports imprimés professionnels : cartes de visite, en-têtes, tampons pour marquer votre présence.</p>
+                        <a href="/portfolio/?filtre=print" class="service-link">Voir des exemples<span aria-hidden="true"> →</span></a>
                     </article>
                 </div>
                 <p class="section-more" data-reveal><a href="/services/" class="link-underline">Voir tous les services</a></p>
@@ -321,17 +327,18 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <img src="/image/logo-graphykha.webp" alt="Logo Graphykha - GK" class="footer-logo">
+                    <img src="/image/logo-graphykha.webp" alt="" class="footer-logo">
+                    <img src="/image/graphykha-logotype.svg" alt="Graphykha" class="footer-logotype" width="586" height="80" loading="lazy">
                     <p class="footer-tagline">Créatrice d'identités visuelles uniques</p>
                 </div>
                 <div class="footer-links">
                     <div class="footer-section">
                         <h4>Services</h4>
                         <ul>
-                            <li><a href="/services/">Identité visuelle</a></li>
-                            <li><a href="/services/">Logo design</a></li>
+                            <li><a href="/portfolio/?filtre=identite">Identité visuelle</a></li>
+                            <li><a href="/portfolio/?filtre=logo">Logo design</a></li>
                             <li><a href="/services/">Web design</a></li>
-                            <li><a href="/services/">Print design</a></li>
+                            <li><a href="/portfolio/?filtre=print">Print design</a></li>
                         </ul>
                     </div>
                     <div class="footer-section">
@@ -339,6 +346,7 @@
                         <ul>
                             <li><a href="tel:0778638195">07 78 63 81 95</a></li>
                             <li><a href="mailto:contact@graphykha.fr">contact@graphykha.fr</a></li>
+                            <li class="footer-place">Nîmes (Gard), et à distance</li>
                         </ul>
                     </div>
                     <div class="footer-section">
@@ -373,7 +381,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
-    <script src="/animations.js?v=14"></script>
-    <script src="/script.js?v=14"></script>
+    <script src="/animations.js?v=18"></script>
+    <script src="/script.js?v=18"></script>
 </body>
 </html>

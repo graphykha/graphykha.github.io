@@ -212,6 +212,13 @@ function initScrollReveals() {
 // ============================
 // Portfolio : filtres animés (technique FLIP)
 // ============================
+function applyFilterFromUrl() {
+    const wanted = new URLSearchParams(location.search).get('filtre');
+    if (!wanted) return;
+    const btn = document.querySelector(`.filter-btn[data-filter="${CSS.escape(wanted)}"]`);
+    if (btn) btn.click();
+}
+
 function initPortfolioFilters() {
     const grid = document.getElementById('work-grid');
     const buttons = document.querySelectorAll('.filter-btn');
@@ -722,6 +729,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initHeroParallax();
     initScrollReveals();
     initPortfolioFilters();
+    applyFilterFromUrl();
     initCompareSlider();
     initTiltCard();
     initMockupSlider();

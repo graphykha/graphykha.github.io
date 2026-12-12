@@ -92,6 +92,28 @@ const PAGES = [
         src: 'contact', out: 'contact/index.html', path: '/contact/', active: 'contact', bodyClass: 'page-inner',
         title: 'Contact et devis | Graphykha, graphiste freelance à Nîmes',
         description: 'Un projet de logo, d\'identité visuelle, de cartes de visite ou de site ? Contactez Graphykha, graphiste freelance à Nîmes, par téléphone au 07 78 63 81 95 ou via le formulaire.'
+    },
+    {
+        src: 'mentions-legales', out: 'mentions-legales.html', path: '/mentions-legales.html', bodyClass: 'page-inner',
+        title: 'Mentions légales | Graphykha',
+        description: "Mentions légales du site graphykha.fr : éditeur, adresse, hébergement, propriété intellectuelle et droit applicable."
+    },
+    {
+        src: 'politique-confidentialite', out: 'politique-confidentialite.html', path: '/politique-confidentialite.html', bodyClass: 'page-inner',
+        title: 'Politique de confidentialité | Graphykha',
+        description: "Comment Graphykha collecte, utilise et protège les données envoyées via le formulaire de contact de graphykha.fr, et comment exercer vos droits."
+    },
+    {
+        src: 'merci', out: 'thank-you.html', path: '/thank-you.html', bodyClass: 'page-inner page-message',
+        robots: 'noindex, follow',
+        title: 'Merci pour votre message | Graphykha',
+        description: 'Votre demande a bien été transmise à Graphykha.'
+    },
+    {
+        src: '404', out: '404.html', path: '/404.html', bodyClass: 'page-inner page-message',
+        robots: 'noindex, follow',
+        title: 'Page introuvable | Graphykha',
+        description: "Cette page n'existe pas ou a changé d'adresse."
     }
 ];
 
@@ -106,7 +128,19 @@ for (const pg of PAGES) {
 // Pages projet
 // ======================================================================
 function jsonLd(p) {
+    const crumbs = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${SITE}/portfolio/` },
+            { '@type': 'ListItem', position: 3, name: p.title, item: `${SITE}/projets/${p.slug}/` }
+        ]
+    };
     return `    <script type="application/ld+json">
+${JSON.stringify(crumbs, null, 2)}
+    </script>
+    <script type="application/ld+json">
 ${JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
@@ -155,7 +189,25 @@ ${list}
     }).join('\n');
 }
 
-function projectBody(p) {
+/** Liens vers le projet précédent et le suivant (la liste boucle) */
+function pagerHtml(i) {
+    const n = projects.length;
+    const prev = projects[(i - 1 + n) % n], next = projects[(i + 1) % n];
+    const thumb = (q) => q.card ? q.card.image.src : q.cover.src;
+    const link = (q, dir, label) => `                    <a class="pp-pager-link pp-pager-${dir}" href="/projets/${q.slug}/">
+                        <img src="${encodeURI(webp(thumb(q), 900))}" alt="" width="120" height="80" loading="lazy" decoding="async">
+                        <span class="pp-pager-text">
+                            <span class="pp-pager-label">${label}</span>
+                            <span class="pp-pager-title">${esc(q.title)}</span>
+                        </span>
+                    </a>`;
+    return `                <nav class="pp-pager" aria-label="Autres projets">
+${link(prev, 'prev', 'Projet précédent')}
+${link(next, 'next', 'Projet suivant')}
+                </nav>`;
+}
+
+function projectBody(p, i) {
     const cats = p.categories.join(' · ');
     const isCase = Array.isArray(p.sections);
     const back = `                    <a href="/portfolio/" class="pp-back">
@@ -196,6 +248,8 @@ ${head}
 
 ${content}
 
+${pagerHtml(i)}
+
                 <aside class="pp-cta" aria-label="Contact">
                     <h2 class="case-title">Un projet du même genre en tête&nbsp;?</h2>
                     <div class="hero-buttons">
@@ -212,7 +266,7 @@ ${content}
         </article>`;
 }
 
-for (const p of projects) {
+for (const [i, p] of projects.entries()) {
     await write(`projets/${p.slug}/index.html`, renderPage({
         path: `/projets/${p.slug}/`,
         title: p.metaTitle,
@@ -223,7 +277,7 @@ for (const p of projects) {
         ogImage: SITE + encodeURI(p.cover.src),
         ogImageAlt: p.cover.alt,
         headExtra: jsonLd(p),
-        body: projectBody(p)
+        body: projectBody(p, i)
     }));
 }
 

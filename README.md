@@ -198,8 +198,12 @@ Les pages HTML publiées sont **générées** : ne pas les modifier à la main, 
 | `/a-propos/` | `src/pages/a-propos.html` |
 | `/contact/` | `src/pages/contact.html` |
 | `/projets/<slug>/` | `content/projects.mjs` |
+| `/mentions-legales.html` | `src/pages/mentions-legales.html` |
+| `/politique-confidentialite.html` | `src/pages/politique-confidentialite.html` |
+| `/thank-you.html` (après envoi du formulaire) | `src/pages/merci.html` |
+| `/404.html` (page introuvable) | `src/pages/404.html` |
 
-En-tête, menu, bandeau « Parlons de votre projet » et balises SEO : `scripts/layout.mjs`. Pied de page : `src/partials/footer.html`. Après une modification de `style.css` ou des scripts, incrémenter `ASSET_VERSION` dans `scripts/layout.mjs` (vide le cache des visiteurs).
+En-tête, menu, bandeau « Parlons de votre projet » et balises SEO : `scripts/layout.mjs`. Pied de page : `src/partials/footer.html`. Liens vers le portfolio filtré : `/portfolio/?filtre=identite` (ou `logo`, `print`, `signaletique`). Après une modification de `style.css` ou des scripts, incrémenter `ASSET_VERSION` dans `scripts/layout.mjs` (vide le cache des visiteurs).
 
 ## Ajouter un projet au portfolio
 

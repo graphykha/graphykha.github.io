@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://graphykha.fr';
 /** Incrémenter à chaque modification de style.css / script.js / animations.js (vide les caches) */
-export const ASSET_VERSION = 'v=14';
+export const ASSET_VERSION = 'v=18';
 export const SHARE_IMAGE = `${SITE}/image/graphykha-partage.jpg`;
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -85,6 +85,7 @@ const footer = () => readFileSync(join(root, 'src/partials/footer.html'), 'utf8'
  * @param {string} [o.ogImage]
  * @param {string} [o.ogImageAlt]
  * @param {string} [o.headExtra]  JSON-LD, preload...
+ * @param {string} [o.robots]     Surcharge de la balise robots (ex. noindex)
  */
 export function renderPage(o) {
     const url = SITE + o.path;
@@ -98,7 +99,7 @@ export function renderPage(o) {
     <title>${esc(o.title)}</title>
     <meta name="description" content="${esc(o.description)}">
     <meta name="author" content="Graphykha">
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="robots" content="${o.robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}">
     <link rel="canonical" href="${url}">
 
     <!-- Icônes -->
@@ -134,12 +135,13 @@ ${o.headExtra ? o.headExtra.replace(/\s+$/, '') + '\n' : ''}    <link rel="style
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body${o.bodyClass ? ` class="${o.bodyClass}"` : ''}>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
     <!-- Grain papier (overlay fixe) -->
     <div class="grain" aria-hidden="true"></div>
 
 ${header(o.active)}
 
-    <main>
+    <main id="contenu" tabindex="-1">
 ${o.body.replace(/\s+$/, '')}
     </main>
 
