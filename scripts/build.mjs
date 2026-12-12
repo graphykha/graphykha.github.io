@@ -166,7 +166,9 @@ function figure(img) {
     // width/height réels : pas de saut de mise en page, jamais plus grande que sa taille native
     return `
                         <figure class="pp-figure">
-                            <img src="${encodeURI(webp(img.src))}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}" style="max-width: min(100%, ${img.width}px)" loading="lazy" decoding="async">
+                            <button type="button" class="pp-zoom" data-zoom aria-label="Agrandir l'image : ${esc(img.alt)}" style="max-width: min(100%, ${img.width}px)">
+                                <img src="${encodeURI(webp(img.src))}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async">
+                            </button>
                             ${img.caption ? `<figcaption>${esc(img.caption)}</figcaption>` : ''}
                         </figure>`;
 }
@@ -219,6 +221,12 @@ ${back}
                     <p class="eyebrow">${esc(isCase ? (p.kind || cats) : cats)} · ${esc(p.year)}</p>
                     <h1 class="section-title pp-title">${esc(p.title)}</h1>
                     <p class="pp-client">${isCase ? esc(p.card ? p.card.subtitle : p.client) : 'Client : ' + esc(p.client)}</p>
+                    <dl class="pp-facts">
+                        <div><dt>Client</dt><dd>${esc(p.client)}</dd></div>
+                        <div><dt>Mission</dt><dd>${esc(p.kind || cats)}</dd></div>
+                        <div><dt>Domaine</dt><dd>${esc(cats)}</dd></div>
+                        <div><dt>Année</dt><dd>${esc(p.year)}</dd></div>
+                    </dl>
                 </header>`;
 
     const content = isCase
@@ -237,7 +245,9 @@ ${p.blocks.map(b => `                    <p>${esc(b)}</p>`).join('\n')}
                 <div class="pp-gallery">
 ${p.gallery.map(g => `
                 <figure class="pp-media" data-reveal>
-                    <img src="${encodeURI(webp(g.src))}" alt="${esc(g.alt)}" loading="lazy">
+                    <button type="button" class="pp-zoom" data-zoom aria-label="Agrandir l'image : ${esc(g.alt)}">
+                        <img src="${encodeURI(webp(g.src))}" alt="${esc(g.alt)}" loading="lazy">
+                    </button>
                     ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}
                 </figure>`).join('\n')}
                 </div>`;

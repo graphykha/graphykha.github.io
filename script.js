@@ -406,6 +406,96 @@ function initMockupSlider() {
 }
 
 // ============================
+// Pages projet : zoom sur les images (visionneuse accessible)
+// ============================
+function initLightbox() {
+    const triggers = [...document.querySelectorAll('[data-zoom]')];
+    if (!triggers.length) return;
+
+    const dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.setAttribute('aria-label', 'Image agrandie');
+    dlg.innerHTML = `
+        <figure class="lightbox-figure">
+            <img class="lightbox-img" alt="">
+            <figcaption class="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-btn lightbox-close" aria-label="Fermer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        </button>
+        <button type="button" class="lightbox-btn lightbox-prev" aria-label="Image précédente">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg>
+        </button>
+        <button type="button" class="lightbox-btn lightbox-next" aria-label="Image suivante">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+        </button>
+        <p class="lightbox-count" aria-live="polite"></p>`;
+    document.body.appendChild(dlg);
+
+    const img = dlg.querySelector('.lightbox-img');
+    const cap = dlg.querySelector('.lightbox-caption');
+    const count = dlg.querySelector('.lightbox-count');
+    const multi = triggers.length > 1;
+    dlg.classList.toggle('is-single', !multi);
+    let index = 0;
+    let opener = null;
+
+    function show(i) {
+        index = (i + triggers.length) % triggers.length;
+        const src = triggers[index].querySelector('img');
+        const fig = triggers[index].closest('figure');
+        const caption = fig && fig.querySelector('figcaption');
+        img.removeAttribute('src'); // évite d'afficher l'image précédente pendant le chargement
+        img.src = src.currentSrc || src.src;
+        img.alt = src.alt;
+        // Jamais plus grande que sa taille réelle : pas de flou
+        img.style.maxWidth = src.naturalWidth ? `min(92vw, ${src.naturalWidth}px)` : '92vw';
+        cap.textContent = caption ? caption.textContent : '';
+        cap.hidden = !caption;
+        count.textContent = multi ? `${index + 1} / ${triggers.length}` : '';
+    }
+
+    function open(i, from) {
+        opener = from;
+        show(i);
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', '');
+        document.body.classList.add('lightbox-open');
+    }
+
+    function close() {
+        if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+        else dlg.removeAttribute('open');
+    }
+
+    dlg.addEventListener('close', () => {
+        document.body.classList.remove('lightbox-open');
+        if (opener) opener.focus();
+    });
+
+    triggers.forEach((t, i) => t.addEventListener('click', () => open(i, t)));
+    dlg.querySelector('.lightbox-close').addEventListener('click', close);
+    dlg.querySelector('.lightbox-prev').addEventListener('click', () => show(index - 1));
+    dlg.querySelector('.lightbox-next').addEventListener('click', () => show(index + 1));
+    // Clic sur le fond (hors image et boutons) : fermeture
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener('keydown', (e) => {
+        if (!multi) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+    });
+    // Balayage sur mobile
+    let x0 = null;
+    dlg.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', (e) => {
+        if (x0 === null || !multi) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+        x0 = null;
+    });
+}
+
+// ============================
 // Formulaire : sélecteurs personnalisés
 // ============================
 function initCustomSelects() {
@@ -730,6 +820,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initScrollReveals();
     initPortfolioFilters();
     applyFilterFromUrl();
+    initLightbox();
     initCompareSlider();
     initTiltCard();
     initMockupSlider();

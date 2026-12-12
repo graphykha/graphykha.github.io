@@ -315,7 +315,7 @@ window.__GK_GSAP = !!(window.gsap && window.ScrollTrigger && window.Lenis);
                     }, { signal: ac.signal });
 
                     document.addEventListener('mouseover', (e) => {
-                        const view = e.target.closest('.work-card, .mockup-slide, .about-portrait, .tilt-card');
+                        const view = e.target.closest('.work-card, .project-card, .pp-zoom, .mockup-slide, .about-portrait, .tilt-card');
                         const link = e.target.closest('a, button, .select-trigger, .ba-compare');
                         cursor.classList.toggle('is-view', !!view);
                         cursor.classList.toggle('is-link', !view && !!link);

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const SITE = 'https://graphykha.fr';
 /** Incrémenter à chaque modification de style.css / script.js / animations.js (vide les caches) */
-export const ASSET_VERSION = 'v=18';
+export const ASSET_VERSION = 'v=20';
 export const SHARE_IMAGE = `${SITE}/image/graphykha-partage.jpg`;
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
