@@ -106,7 +106,8 @@ function handleHeaderScroll() {
 // ============================
 function initHeroTitleReveal() {
     const title = document.getElementById('hero-title');
-    if (!title) return;
+    // Le logotype vectoriel a sa propre apparition en CSS : rien à découper
+    if (!title || title.querySelector('img, svg')) return;
 
     const text = title.textContent.trim();
     title.setAttribute('aria-label', text);

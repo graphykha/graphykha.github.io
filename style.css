@@ -430,6 +430,32 @@ textarea:focus-visible {
     margin-bottom: 10px;
 }
 
+/* Logotype dessiné par Graphykha (SVG vectoriel), à la place du titre texte.
+   Apparition : il se dévoile de gauche à droite, comme tracé à la plume. */
+.hero-title:has(.hero-logotype) {
+    line-height: 0;
+    margin-bottom: 22px;
+}
+
+.hero-logotype {
+    display: block;
+    width: clamp(280px, 50vw, 680px);
+    max-width: 100%;
+    height: auto;
+    animation: logotypeReveal 1.4s var(--ease-out) 0.25s both;
+}
+
+@keyframes logotypeReveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+        transform: translateY(10px);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+        transform: translateY(0);
+    }
+}
+
 /* Le titre déborde volontairement sur l'arche */
 .hero-content {
     position: relative;
@@ -2317,6 +2343,11 @@ html.gsap-on {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+
+    .hero-logotype {
+        animation: none;
+        clip-path: none;
     }
 
     .hero-title .char,
