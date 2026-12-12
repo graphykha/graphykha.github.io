@@ -9,4 +9,5 @@ exclude:
   - api
   - content
   - scripts
+  - src
   - .claude

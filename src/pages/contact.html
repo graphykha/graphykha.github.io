@@ -1,0 +1,140 @@
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">Contact</p>
+                    <h1 class="section-title">Contactez-moi pour votre projet</h1>
+                    <p class="section-subtitle">Prêt à donner vie à vos idées&nbsp;? Discutons de votre projet créatif.</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info" data-reveal>
+                        <div class="contact-item">
+                            <p class="contact-label">Téléphone</p>
+                            <a href="tel:0778638195" class="contact-value">07 78 63 81 95</a>
+                        </div>
+                        <div class="contact-item">
+                            <p class="contact-label">Email</p>
+                            <a href="mailto:contact@graphykha.fr" class="contact-value">contact@graphykha.fr</a>
+                        </div>
+                        <div class="contact-item">
+                            <p class="contact-label">Disponibilité</p>
+                            <p class="contact-value">Du lundi au vendredi, 9h à 18h</p>
+                        </div>
+                    </div>
+                    <form class="contact-form" id="contactForm" data-reveal novalidate>
+                        <span class="form-trail" aria-hidden="true"></span>
+                        <!-- Formulaire optimisé pour Resend -->
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <input type="text" id="name" name="name" required placeholder=" "
+                                       autocomplete="name" aria-describedby="name-error"
+                                       pattern="[A-Za-zÀ-ÿ\s\-]{2,50}">
+                                <label for="name" class="field-label">Nom complet *</label>
+                                <span class="field-line" aria-hidden="true"></span>
+                                <span class="field-error" id="name-error"></span>
+                            </div>
+                            <div class="field">
+                                <input type="email" id="email" name="email" required placeholder=" "
+                                       autocomplete="email" aria-describedby="email-error">
+                                <label for="email" class="field-label">Adresse e-mail *</label>
+                                <span class="field-line" aria-hidden="true"></span>
+                                <span class="field-error" id="email-error"></span>
+                            </div>
+                            <div class="field">
+                                <input type="tel" id="phone" name="phone" placeholder=" "
+                                       autocomplete="tel" aria-describedby="phone-error"
+                                       pattern="[0-9\s\+\-\(\)]{10,20}">
+                                <label for="phone" class="field-label">Téléphone</label>
+                                <span class="field-line" aria-hidden="true"></span>
+                                <span class="field-error" id="phone-error"></span>
+                            </div>
+                            <div class="field">
+                                <input type="text" id="company" name="company" placeholder=" "
+                                       autocomplete="organization" maxlength="100">
+                                <label for="company" class="field-label">Entreprise / organisation</label>
+                                <span class="field-line" aria-hidden="true"></span>
+                            </div>
+                        </div>
+
+                        <div class="field field-full field-select" data-select>
+                            <select id="subject" name="project_type" required aria-describedby="subject-error" tabindex="-1">
+                                <option value="">Sélectionnez le type de projet</option>
+                                <option value="identite-visuelle-complete">Création d'identité visuelle complète</option>
+                                <option value="logo-conception">Conception de logo sur-mesure</option>
+                                <option value="site-vitrine">Site web vitrine (Webdesign)</option>
+                                <option value="supports-communication">Cartes de visite et supports de communication</option>
+                                <option value="mise-en-page">Mise en page de documents (brochures, flyers)</option>
+                                <option value="qr-code-design">Génération de QR Code design</option>
+                                <option value="consultation">Consultation / conseil en design</option>
+                                <option value="autre">Autre projet créatif</option>
+                            </select>
+                            <span class="field-error" id="subject-error"></span>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field field-select" data-select>
+                                <select id="budget" name="budget" tabindex="-1">
+                                    <option value="">Budget approximatif</option>
+                                    <option value="moins-500">Moins de 500 €</option>
+                                    <option value="500-1000">500 € à 1 000 €</option>
+                                    <option value="1000-2500">1 000 € à 2 500 €</option>
+                                    <option value="2500-5000">2 500 € à 5 000 €</option>
+                                    <option value="plus-5000">Plus de 5 000 €</option>
+                                    <option value="a-discuter">À discuter ensemble</option>
+                                </select>
+                            </div>
+                            <div class="field field-select" data-select>
+                                <select id="timeline" name="timeline" tabindex="-1">
+                                    <option value="">Délai souhaité</option>
+                                    <option value="urgent">Urgent, moins de 2 semaines</option>
+                                    <option value="court">Court terme, 2 à 4 semaines</option>
+                                    <option value="moyen">Moyen terme, 1 à 2 mois</option>
+                                    <option value="long">Long terme, plus de 2 mois</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field field-full field-area">
+                            <textarea id="message" name="message" rows="6" required placeholder=" "
+                                      aria-describedby="message-error" minlength="20" maxlength="2000"></textarea>
+                            <label for="message" class="field-label">Décrivez votre projet *</label>
+                            <span class="field-line" aria-hidden="true"></span>
+                            <span class="field-error" id="message-error"></span>
+                            <small class="char-counter">0 / 2000 caractères</small>
+                        </div>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="consent" name="consent" required
+                                   aria-describedby="consent-error" class="checkbox-input">
+                            <span class="checkbox-box" aria-hidden="true"></span>
+                            <span>J'accepte que mes données soient utilisées pour me recontacter concernant ma demande *</span>
+                        </label>
+                        <span class="field-error" id="consent-error"></span>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="newsletter" name="newsletter" class="checkbox-input">
+                            <span class="checkbox-box" aria-hidden="true"></span>
+                            <span>Je souhaite recevoir des nouveautés et conseils créatifs (optionnel)</span>
+                        </label>
+
+                        <button type="submit" class="submit-btn" data-state="idle">
+                            <span class="submit-label">
+                                Envoyer ma demande
+                                <span class="submit-arrow" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
+                            </span>
+                            <span class="submit-spinner" aria-hidden="true"></span>
+                            <span class="submit-success" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Message envoyé
+                            </span>
+                        </button>
+
+                        <p class="form-note">* Champs obligatoires. Vos données restent confidentielles et ne sont jamais partagées.</p>
+                    </form>
+                </div>
+            </div>
+        </section>

@@ -1,0 +1,179 @@
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="portfolio">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">Portfolio</p>
+                    <h1 class="section-title">Mes dernières créations</h1>
+                    <p class="section-subtitle">Chaque projet commence par une rencontre. Voici quelques créations récentes, avec un peu des coulisses qui vont avec.</p>
+                </div>
+
+                <!-- Barre de filtres -->
+                <div class="filter-bar" data-reveal role="group" aria-label="Filtrer les projets par catégorie">
+                    <button type="button" class="filter-btn is-active" data-filter="all">Tous les projets</button>
+                    <button type="button" class="filter-btn" data-filter="identite">Identité visuelle</button>
+                    <button type="button" class="filter-btn" data-filter="logo">Logo</button>
+                    <button type="button" class="filter-btn" data-filter="print">Print</button>
+                    <button type="button" class="filter-btn" data-filter="signaletique">Signalétique</button>
+                </div>
+
+                <!-- Études de cas : cartes cliquables (données : content/projects.mjs) -->
+                <div class="project-cards" id="project-cards">
+                    {{PROJECT_CARDS}}
+                </div>
+
+                <!-- Grille de projets -->
+                <div class="work-grid" id="work-grid">
+
+
+                    <article class="work-card is-tall" data-cat="identite signaletique" data-reveal>
+                        <div class="work-media">
+                            <img src="/portfolio/elite-sport-vitrine.webp" alt="Façade du club Élite Sport Club avec son enseigne lumineuse" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Identité visuelle · Signalétique · 2024</p>
+                            <h3 class="work-title">Élite Sport Club</h3>
+                            <p class="work-note">Une identité pensée pour la façade autant que pour les objets du quotidien du club.</p>
+                        </div>
+                                            <a class="work-link" href="/projets/elite-sport-club/" aria-label="Voir le projet Élite Sport Club"></a>
+                    </article>
+
+
+
+
+
+                    <article class="work-card is-tall" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="/portfolio/Nezha-lissage-flyer.webp" alt="Flyer Nezha Lissage avec monogramme doré et fond de chevelure soyeuse" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Nezha Lissage</h3>
+                            <p class="work-note">Un flyer soyeux comme le résultat promis, avec un monogramme doré et une photo pleine page.</p>
+                        </div>
+                                            <a class="work-link" href="/projets/nezha-lissage/" aria-label="Voir le projet Nezha Lissage"></a>
+                    </article>
+
+                    <article class="work-card" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="/portfolio/Nezsha-lissage-carte-visite.webp" alt="Carte de visite Nezha Lissage assortie au flyer" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Nezha Lissage, la carte</h3>
+                            <p class="work-note">La déclinaison carte de visite, fidèle au flyer pour une image cohérente.</p>
+                        </div>
+                                            <a class="work-link" href="/projets/nezha-lissage/" aria-label="Voir le projet Nezha Lissage, la carte"></a>
+                    </article>
+
+                    <article class="work-card is-tall" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="/portfolio/Zineb-beauty-carte-visite.webp" alt="Cartes de visite Zineb Beauty Institut rose poudré dans un présentoir en bois" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Zineb Beauty Institut</h3>
+                            <p class="work-note">Un rose poudré, un portrait au trait et un QR code pour réserver son rendez-vous.</p>
+                        </div>
+                                            <a class="work-link" href="/projets/zineb-beauty/" aria-label="Voir le projet Zineb Beauty Institut"></a>
+                    </article>
+
+                    <article class="work-card" data-cat="print" data-reveal>
+                        <div class="work-media">
+                            <img src="/portfolio/Zineb-beauty-flyer.webp" alt="Flyer Zineb Beauty Institut" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Print · 2025</p>
+                            <h3 class="work-title">Zineb Beauty, le flyer</h3>
+                            <p class="work-note">Le flyer qui accompagne les cartes, dans la même douceur de tons.</p>
+                        </div>
+                                            <a class="work-link" href="/projets/zineb-beauty/" aria-label="Voir le projet Zineb Beauty, le flyer"></a>
+                    </article>
+
+                    <article class="work-card is-tall" data-cat="signaletique identite" data-reveal>
+                        <div class="work-media">
+                            <img src="/portfolio/IMG_9353.webp" alt="Enseigne intérieure Nupcibelle posée sur un mur de tasseaux de bois" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Signalétique · Identité visuelle · 2025</p>
+                            <h3 class="work-title">Nupcibelle</h3>
+                            <p class="work-note">Le monogramme NB posé sur tasseaux de bois, photographié juste avant l'ouverture de la boutique.</p>
+                        </div>
+                                            <a class="work-link" href="/projets/nupcibelle/" aria-label="Voir le projet Nupcibelle"></a>
+                    </article>
+
+                    <article class="work-card" data-cat="identite" data-reveal>
+                        <div class="work-media">
+                            <img src="/portfolio/elite-sport-casquette.webp" alt="Casquette blanche brodée du logo Élite Sport Club" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Identité visuelle · 2024</p>
+                            <h3 class="work-title">Élite, la broderie</h3>
+                            <p class="work-note">Le logo passé au fil et à l'aiguille. Une identité se juge aussi à ce qu'elle devient en broderie.</p>
+                        </div>
+                                            <a class="work-link" href="/projets/elite-sport-club/" aria-label="Voir le projet Élite, la broderie"></a>
+                    </article>
+
+                    <article class="work-card" data-cat="logo" data-reveal>
+                        <div class="work-media">
+                            <img src="/portfolio/AG-2M-METAL-LOGO.webp" alt="Logo circulaire A.G. 2M Métal avec un soudeur doré" loading="lazy">
+                        </div>
+                        <div class="work-overlay">
+                            <p class="work-tags">Logo · 2025</p>
+                            <h3 class="work-title">A.G. 2M Métal</h3>
+                            <p class="work-note">Un médaillon pour une entreprise de métallerie, avec le soudeur et sa gerbe d'étincelles dorées.</p>
+                        </div>
+                                            <a class="work-link" href="/projets/ag-2m-metal/" aria-label="Voir le projet A.G. 2M Métal"></a>
+                    </article>
+                </div>
+
+                <!-- Études de cas -->
+                <div class="case-studies">
+
+                    <article class="case case-reverse" data-reveal>
+                        <div class="case-media">
+                            <div class="mockup-slider" id="mockup-slider" aria-label="La marque Élite Sport Club en situation">
+                                <div class="mockup-track" id="mockup-track">
+                                    <figure class="mockup-slide">
+                                        <img src="/portfolio/elite-sport-vitrine.webp" alt="Enseigne Élite Sport Club sur la façade du club" loading="lazy" draggable="false">
+                                        <figcaption>Sur la façade, en lettres découpées</figcaption>
+                                    </figure>
+                                    <figure class="mockup-slide">
+                                        <img src="/portfolio/elite-sport-casquette.webp" alt="Casquette brodée Élite Sport Club" loading="lazy" draggable="false">
+                                        <figcaption>Brodé sur les casquettes de l'équipe</figcaption>
+                                    </figure>
+                                    <figure class="mockup-slide">
+                                        <img src="/portfolio/elite-sport-gourde.webp" alt="Gourde Élite Sport Club" loading="lazy" draggable="false">
+                                        <figcaption>Sur les gourdes des adhérents</figcaption>
+                                    </figure>
+                                    <figure class="mockup-slide">
+                                        <img src="/portfolio/elite-sport-tasse.webp" alt="Tasse Élite Sport Club" loading="lazy" draggable="false">
+                                        <figcaption>Sur la tasse du café d'après séance</figcaption>
+                                    </figure>
+                                    <figure class="mockup-slide">
+                                        <img src="/portfolio/elite-sport-porte-cle.webp" alt="Porte-clés Élite Sport Club" loading="lazy" draggable="false">
+                                        <figcaption>Jusqu'au porte-clés du vestiaire</figcaption>
+                                    </figure>
+                                </div>
+                                <div class="mockup-nav">
+                                    <button type="button" class="mockup-btn" id="mockup-prev" aria-label="Image précédente">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                                    </button>
+                                    <button type="button" class="mockup-btn" id="mockup-next" aria-label="Image suivante">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="case-text">
+                            <p class="eyebrow">Étude de cas · Identité visuelle</p>
+                            <h3 class="case-title">Élite Sport Club, une marque qui vit partout</h3>
+                            <p>Un club de sport qui ouvre ses portes a besoin de bien plus qu'un logo. L'identité devait tenir sur une façade de plusieurs mètres comme sur un porte-clés.</p>
+                            <p>Le point sur le i devient un ballon, le S s'étire comme un sprint. On a ensuite décliné la marque sur tout ce que les adhérents touchent au quotidien : casquette, gourde, tasse, vestiaire. C'est là qu'une identité prend corps.</p>
+                            <p class="case-hint">Faites défiler les images pour voir la marque en situation.</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+{{CTA}}

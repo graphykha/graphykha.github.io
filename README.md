@@ -186,8 +186,23 @@ Design et contenus protégés par le droit d'auteur.
 **Développé avec ❤️ pour Graphykha**
 
 *Site créé en respectant les meilleures pratiques web modernes et l'identité visuelle unique de la marque.* 
+## Structure du site (multipage, généré)
+
+Les pages HTML publiées sont **générées** : ne pas les modifier à la main, modifier leur source puis lancer `npm run build`.
+
+| Page | Source du contenu |
+| --- | --- |
+| `/` (accueil) | `src/pages/accueil.html` |
+| `/services/` | `src/pages/services.html` |
+| `/portfolio/` | `src/pages/portfolio.html` |
+| `/a-propos/` | `src/pages/a-propos.html` |
+| `/contact/` | `src/pages/contact.html` |
+| `/projets/<slug>/` | `content/projects.mjs` |
+
+En-tête, menu, bandeau « Parlons de votre projet » et balises SEO : `scripts/layout.mjs`. Pied de page : `src/partials/footer.html`. Après une modification de `style.css` ou des scripts, incrémenter `ASSET_VERSION` dans `scripts/layout.mjs` (vide le cache des visiteurs).
+
 ## Ajouter un projet au portfolio
 
-Ajouter une entrée au format « étude de cas » (`card` + `sections`, modèle : R'Toiture ou 2i Gestion) dans `content/projects.mjs`, copier les images dans `portfolio/projets/<slug>/`, puis lancer `npm run build:projets` : la page `/projets/<slug>/` et sa carte « Découvrir le projet » sur la home sont générées automatiquement (pensez à l'ajouter au `sitemap.xml`).
+Ajouter une entrée au format « étude de cas » (`card` + `sections`, modèle : R'Toiture ou 2i Gestion) dans `content/projects.mjs`, copier les images dans `portfolio/projets/<slug>/`, puis lancer `npm run build` : la page `/projets/<slug>/` et sa carte « Découvrir le projet » (accueil + portfolio) sont générées automatiquement (pensez à l'ajouter au `sitemap.xml`).
 
-Les images (JPG/PNG) sont converties automatiquement en WebP par le build si `cwebp` est installé (`brew install webp`). Les fichiers internes (README, scripts, content, api…) sont exclus du site public via `_config.yml`.
+Les images (JPG/PNG) sont converties automatiquement en WebP par le build si `cwebp` est installé (`brew install webp`). Les fichiers internes (README, scripts, src, content, api…) sont exclus du site public via `_config.yml`.

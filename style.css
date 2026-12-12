@@ -342,6 +342,15 @@ textarea:focus-visible {
     color: var(--sage);
 }
 
+/* Page en cours */
+.nav-link[aria-current="page"] {
+    color: var(--sage);
+}
+
+.nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
 .nav-cta {
     padding: 11px 24px;
     border-radius: 999px;
@@ -2006,6 +2015,51 @@ html.gsap-on {
 }
 
 /* ============================
+   Site multipage
+   ============================ */
+
+/* Pages intérieures : la 1re section passe sous le menu flottant */
+.page-inner main > section:first-child {
+    padding-top: calc(var(--section-padding) + 70px);
+}
+
+/* Lien « Voir tout » sous un aperçu (accueil) */
+.section-more {
+    margin-top: clamp(28px, 4vw, 44px);
+}
+
+/* Méthode, sur la page Services */
+.services-process {
+    padding: 0 0 var(--section-padding);
+    background: var(--paper);
+}
+
+.services-process .process {
+    margin-top: 0;
+}
+
+/* Bandeau de fin de page : appel à me contacter */
+.cta-band {
+    padding: var(--section-padding) 0;
+    background: var(--sage-tint);
+    border-top: 1px solid var(--line);
+}
+
+.cta-band-inner {
+    max-width: 760px;
+    text-align: center;
+}
+
+.cta-band .section-subtitle {
+    margin: 0 auto 32px;
+}
+
+.cta-band-actions {
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+/* ============================
    Pages projet (/projets/<slug>/)
    ============================ */
 .project-page main {
@@ -2024,6 +2078,10 @@ html.gsap-on {
 
 .pp-back:hover {
     color: var(--sage);
+}
+
+.pp-head .pp-back {
+    margin-bottom: 22px;
 }
 
 .pp-head {
@@ -2505,6 +2563,15 @@ html.gsap-on {
     }
 
     .nav-link:hover::before {
+        color: var(--sage);
+    }
+
+    .nav-link[aria-current="page"] {
+        color: var(--sage);
+        font-style: italic;
+    }
+
+    .nav-link[aria-current="page"]::before {
         color: var(--sage);
     }
 

@@ -5,9 +5,9 @@
   "main": "index.html",
   "scripts": {
     "dev": "vercel dev",
-    "build": "echo 'Build completed'",
+    "build": "node scripts/build.mjs",
     "start": "vercel dev",
-    "build:projets": "node scripts/build-projects.mjs"
+    "build:projets": "node scripts/build.mjs"
   },
   "dependencies": {
     "resend": "^3.1.0"
